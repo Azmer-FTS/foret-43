@@ -119,12 +119,14 @@ th.on{color:var(--ink)}
    <button id="w-plat" type="button" data-i="v_plat"></button>
    <button id="w-deck" type="button" data-i="v_deck"></button>
    <button id="w-low" type="button" data-i="v_low"></button>
+   <button id="w-wadi" type="button" data-i="v_wadi"></button>
   </div>
   <svg class="compass" viewBox="-27 -27 54 54"><g id="needle"><path d="M0 -19 L6 4 L0 0 L-6 4 Z" fill="#d7261e"/><path d="M0 19 L6 4 L0 0 L-6 4 Z" fill="currentColor" opacity=".35"/></g><text id="nlab" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="currentColor">N</text></svg>
   <div class="read" id="read"></div>
  </div>
  <div class="ctrl">
   <div class="layers" id="layers">
+   <label class="chk"><input type="checkbox" id="l-ctx" checked><span data-i="l_ctx"></span></label>
    <label class="chk"><input type="checkbox" id="l-forest" checked><span data-i="l_forest"></span></label>
    <label class="chk"><input type="checkbox" id="l-rocks" checked><span data-i="l_rocks"></span></label>
    <label class="chk"><input type="checkbox" id="l-proj" checked><span data-i="l_proj"></span></label>
@@ -195,9 +197,9 @@ fr:{kicker:'Bloc 18664, parcelle 43/2 · Mateh Asher · proposition de projet',l
 title:'Des hébergements légers dans la forêt, sans la déboiser',
 lede:'Le terrain est classé agricole, mais c\'est une forêt en forte pente, coupée par une barre rocheuse : on ne peut pas y cultiver. Nous proposons un tourisme à petite échelle. L\'accueil, le parking et une petite ferme occupent la clairière du haut. Les hébergements autonomes sont posés sur pilotis entre les arbres, reliés par des sentiers et longés par un ruisseau en lacets.',
 variant:'Nombre d\'hébergements',varcap:'Les trois variantes utilisent la même forêt, le même accueil et le même ruisseau.',
-v_all:'Vue d\'ensemble',v_top:'Vue du dessus',v_plat:'Le plateau d\'accueil',v_deck:'Un hébergement de près',v_low:'Depuis le bas',
+v_all:'Vue d\'ensemble',v_top:'Vue du dessus',v_plat:'Le plateau d\'accueil',v_deck:'Un hébergement de près',v_low:'Depuis le bas',v_wadi:'Le vadi',
 read0:'Survolez ou touchez un hébergement ou le terrain. Glissez pour tourner, pincez ou molette pour zoomer.',
-l_forest:'Forêt',l_rocks:'Rochers',l_proj:'Projet',l_paths:'Sentiers',l_water:'Ruisseau',l_flowers:'Fleurs',l_lines:'Courbes (1 m)',l_tags:'Étiquettes',
+l_ctx:'Paysage autour',t_wadi:'Fond du vadi',l_forest:'Forêt',l_rocks:'Rochers',l_proj:'Projet',l_paths:'Sentiers',l_water:'Ruisseau',l_flowers:'Fleurs',l_lines:'Courbes (1 m)',l_tags:'Étiquettes',
 m_occ:'Naturel',m_slope:'Pentes',m_alt:'Altitude',relief:'Relief ',exnote:'Au-delà de ×1, seules les hauteurs du terrain sont exagérées : les arbres et les hébergements gardent leur vraie taille.',
 load:'Chargement de la maquette…',kb:'Ko',fail:'La maquette n\'a pas pu être chargée',
 f_units:'{n} hébergements',f_units_c:'{beds} couchages, {m2} m² habitables',
@@ -235,6 +237,7 @@ meth:['<b>Relief :</b> courbes de niveau du plan de division de 2004 (une par m�
 '<b>Barre rocheuse :</b> position approximative, déduite de la bande la plus raide au milieu du terrain et de la photo aérienne.',
 '<b>Hébergements :</b> à l\'échelle des modèles fournis : E07 11,5 × 3,3 m (38 m²), V09 12,5 × 4 m (50 m²), duplex ≈ 70 m² sur deux niveaux. Pour chacun, on garde la plus grande dalle possible (75 % de la longueur, au moins 50 %) sans creuser plus de 2,6 m ; la hauteur des piliers de l\'avant est calculée sur le relief.',
 '<b>Sentiers et ruisseau :</b> tracés automatiquement sur le relief. Les sentiers restent autour de 12 à 15 % de pente quand c\'est possible ; le ruisseau descend en lacets avec de petites cascades.',
+'<b>Paysage autour :</b> relief public ouvert (modèle d\'élévation mondial, environ 30 m de résolution d\'origine), calé sur notre relevé (écart moyen 3 m) sur 1,2 km autour de la parcelle. Il montre la forme du vadi et des versants, pas les arbres ni les constructions ; ses couleurs sont illustratives.',
 '<b>Pavillon, ferme, bassin, parking :</b> tailles indicatives. L\'accès au parking par le nord est à confirmer.',
 'Cette maquette sert à présenter l\'idée. Elle ne remplace ni un relevé des arbres, ni une étude technique.'],
 foot:'Bloc 18664, parcelle 43/2 (et route 43/3). Sources : plan de division 2004, plan d\'état existant RTK 2026, photo aérienne 1:5000. Altitudes en mètres au-dessus de la mer.'},
@@ -242,9 +245,9 @@ he:{kicker:'גוש 18664, חלקה 43/2 · מטה אשר · הצעת פרויק�
 title:'יחידות אירוח קלות בתוך החורשה, בלי לכרות אותה',
 lede:'הקרקע מוגדרת חקלאית, אבל בפועל זו חורשה בשיפוע חזק שחוצה אותה רצועת סלע: אי אפשר לעבד אותה. אנו מציעים תיירות בקנה מידה קטן. הקבלה, החניה וחווה קטנה ממוקמות בשטח הפתוח בחלק העליון. יחידות אירוח עצמאיות מוצבות על עמודים בין העצים, מחוברות בשבילים ולאורכן זורם פלג מים בפיתולים.',
 variant:'מספר יחידות אירוח',varcap:'שלוש החלופות משתמשות באותה חורשה, באותה קבלה ובאותו פלג מים.',
-v_all:'מבט כללי',v_top:'מבט על',v_plat:'רחבת הקבלה',v_deck:'יחידה מקרוב',v_low:'מלמטה',
+v_all:'מבט כללי',v_top:'מבט על',v_plat:'רחבת הקבלה',v_deck:'יחידה מקרוב',v_low:'מלמטה',v_wadi:'הוואדי',
 read0:'העבירו את העכבר או געו ביחידה או בשטח. גררו כדי לסובב, צבטו או גללו כדי להתקרב.',
-l_forest:'חורשה',l_rocks:'סלעים',l_proj:'פרויקט',l_paths:'שבילים',l_water:'פלג מים',l_flowers:'פרחים',l_lines:'קווי גובה (1 מ\')',l_tags:'תוויות',
+l_ctx:'הנוף מסביב',t_wadi:'ערוץ הוואדי',l_forest:'חורשה',l_rocks:'סלעים',l_proj:'פרויקט',l_paths:'שבילים',l_water:'פלג מים',l_flowers:'פרחים',l_lines:'קווי גובה (1 מ\')',l_tags:'תוויות',
 m_occ:'טבעי',m_slope:'שיפועים',m_alt:'גובה',relief:'הגבהה ',exnote:'מעל ×1 רק גובה הקרקע מוגדל: העצים והיחידות שומרים על גודלם האמיתי.',
 load:'טוען את המודל…',kb:'KB',fail:'לא ניתן היה לטעון את המודל',
 f_units:'{n} יחידות אירוח',f_units_c:'{beds} מקומות לינה, {m2} מ"ר בנוי',
@@ -282,6 +285,7 @@ meth:['<b>פני השטח:</b> קווי גובה מתשריט החלוקה מש�
 '<b>רצועת הסלע:</b> מיקום משוער, לפי הרצועה התלולה ביותר באמצע השטח ולפי תצלום האוויר.',
 '<b>יחידות האירוח:</b> בקנה מידה של הדגמים שנשלחו: E07 בגודל 11.5 × 3.3 מ\' (38 מ"ר), V09 בגודל 12.5 × 4 מ\' (50 מ"ר), דופלקס של כ-70 מ"ר בשתי קומות. לכל יחידה נבחר המשטח הגדול ביותר (75% מהאורך, לפחות 50%) בלי לחפור יותר מ-2.6 מ\'; גובה העמודים בחלק הקדמי חושב לפי פני השטח.',
 '<b>שבילים ופלג המים:</b> שורטטו אוטומטית לפי פני השטח. השבילים שומרים על שיפוע של כ-12 עד 15% במידת האפשר; הפלג יורד בפיתולים עם מפלים קטנים.',
+'<b>הנוף מסביב:</b> מודל גבהים ציבורי ופתוח (רזולוציה מקורית של כ-30 מ\'), מותאם למדידה שלנו (סטייה ממוצעת של 3 מ\') ברדיוס של 1.2 ק"מ סביב החלקה. הוא מראה את צורת הוואדי והמדרונות, לא עצים או מבנים; הצבעים להמחשה בלבד.',
 '<b>ביתן, חווה, בריכה וחניה:</b> מידות משוערות. הגישה לחניה מצפון טעונה בדיקה.',
 'המודל נועד להציג את הרעיון. הוא אינו מחליף סקר עצים או תכנון הנדסי.'],
 foot:'גוש 18664, חלקה 43/2 (ודרך 43/3). מקורות: תשריט חלוקה 2004, תכנית מצב קיים RTK 2026, תצלום אוויר 1:5000. גבהים במטרים מעל פני הים.'}};
@@ -308,10 +312,10 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const ALT=['#3e5a2a','#7c8f3f','#c9b866','#ecdfb4'].map(hex);
 const dec=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
 async function getJSON(url,acc){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();const parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;acc[url]=got;$('load').textContent=tx('load')+' '+nf((acc['terrain.json']||0)/1024+(acc['site.json']||0)/1024)+' '+tx('kb');}
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;acc[url]=got;$('load').textContent=tx('load')+' '+nf((acc['terrain.json']||0)/1024+(acc['site.json']||0)/1024+(acc['context.json']||0)/1024)+' '+tx('kb');}
   const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length;}return JSON.parse(new TextDecoder().decode(all));}
 
-function start(d,S){
+function start(d,S,CX){
   $('load').remove();
   const lin=m=>{m.color.convertSRGBToLinear();return m;};
   const st=d.stats,base=d.base,zmin=st.zmin,nv=d.nv,nb=d.nb;
@@ -356,7 +360,23 @@ function start(d,S){
   for(let i=0;i<nb;i++){const x=pos[3*i],y=pos[3*i+1],z=pos[3*i+2];wp.push(x,y,z,x,-4,z);}
   for(let i=0;i<nb;i++){const j=(i+1)%nb,a=2*i,b=2*j;wi.push(a,a+1,b,b,a+1,b+1);}
   const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));wg.setIndex(wi);wg.computeVertexNormals();
-  grp.add(new THREE.Mesh(wg,lin(new THREE.MeshLambertMaterial({color:0xe6dfcf,side:THREE.DoubleSide}))));
+  const walls=new THREE.Mesh(wg,lin(new THREE.MeshLambertMaterial({color:0xe6dfcf,side:THREE.DoubleSide})));grp.add(walls);
+  // ---------- surrounding landscape (public relief, aligned on the survey) ----------
+  const ctx=(()=>{const hh=new Int16Array(dec(CX.h)),nx=CX.nx,nz=CX.nz,P=new Float32Array(nx*nz*3),Cc=new Float32Array(nx*nz*3),U=new Float32Array(nx*nz*2);
+    const ol=d.outline,pip=(x,z)=>{let c=false;for(let i=0,j=ol.length-1;i<ol.length;j=i++){const a=ol[i],b=ol[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+    const IN=new Uint8Array(nx*nz);let low=null;
+    for(let r=0;r<nz;r++)for(let c=0;c<nx;c++){const i=r*nx+c,x=CX.x0+c*CX.step,z=CX.z0+r*CX.step,h=hh[i]/10+CX.base,ins=pip(x,z);IN[i]=ins;
+      P[3*i]=x;P[3*i+1]=h-zmin-(ins?.6:0);P[3*i+2]=z;U[2*i]=x/4;U[2*i+1]=z/4;
+      const dist=Math.hypot(x,z);if(dist<450&&dist>120&&(!low||h<low[1]))low=[x,h,z];
+      const gx=(hh[r*nx+Math.min(nx-1,c+1)]-hh[r*nx+Math.max(0,c-1)])/10/(2*CX.step),gz=(hh[Math.min(nz-1,r+1)*nx+c]-hh[Math.max(0,r-1)*nx+c])/10/(2*CX.step);
+      const shd=Math.max(.55,Math.min(1.35,1+(-gx*.62+gz*.5)*2.2)),slp=Math.hypot(gx,gz),n=.6*Math.sin(x*.071+z*.043)*Math.sin(x*.052-z*.067)+.4*Math.sin(x*.011-z*.017),
+        c0=([60+n*10+Math.min(slp,.5)*-20,76+n*9,44+n*6]).map(v=>v*shd);
+      const f=Math.min(1,dist/1300)*.35;for(let k=0;k<3;k++)Cc[3*i+k]=((c0[k]*(1-f)+214*f)/255)**2.2;}
+    const ix=[];for(let r=0;r<nz-1;r++)for(let c=0;c<nx-1;c++){const a=r*nx+c,b=a+1,e=a+nx,f=e+1;if(IN[a]&&IN[b]&&IN[e]&&IN[f])continue;ix.push(a,e,b,b,e,f);}
+    const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(P,3));cg.setAttribute('color',new THREE.BufferAttribute(Cc,3));cg.setAttribute('uv',new THREE.BufferAttribute(U,2));
+    cg.setIndex(ix);cg.computeVertexNormals();
+    const m=new THREE.Mesh(cg,new THREE.MeshLambertMaterial({vertexColors:true,map:detail,polygonOffset:true,polygonOffsetFactor:3,polygonOffsetUnits:3}));m.receiveShadow=true;m.userData.low=low;return m;})();
+  grp.add(ctx);walls.visible=false;
   const l1=[],l5=[];
   const cut=(a,b,Lv,out)=>{const ha=H[a],hb=H[b];if((ha<Lv)===(hb<Lv))return;const t=(Lv-ha)/(hb-ha);out.push(pos[3*a]+(pos[3*b]-pos[3*a])*t,Lv-zmin+.05,pos[3*a+2]+(pos[3*b+2]-pos[3*a+2])*t);};
   for(let k=0;k<I.length;k+=3){const a=I[k],b=I[k+1],c=I[k+2];const lo=Math.ceil(Math.min(H[a],H[b],H[c])),hi=Math.floor(Math.max(H[a],H[b],H[c]));
@@ -540,6 +560,7 @@ function start(d,S){
   tag(()=>esc(tx('t_hi',{a:nf(st.hi.alt)})),'p',st.hi.x,st.hi.y+base-zmin+3,st.hi.z,null);
   tag(()=>esc(tx('t_lo',{a:nf(st.lo.alt)})),'p',st.lo.x,st.lo.y+base-zmin+3,st.lo.z,null);
   const rm=d.red[Math.floor(d.red.length/2)];tag(()=>esc(tx('t_431')),'r',rm[0]+6,rm[2]+base-zmin+6,rm[1],null);
+  if(ctx.userData.low){const w=ctx.userData.low;tag(()=>esc(tx('t_wadi')),'w',w[0],w[1]-zmin+6,w[2],null).ctx=true;}
   tag(()=>esc(tx('t_pav')),'p',A.pavilion.x,Y1(A.pavilion.y)+8,A.pavilion.z,G_proj);
   tag(()=>esc(tx('t_basin')),'p',A.basin.x,Y1(A.basin.y)+4,A.basin.z,G_proj);
   tag(()=>esc(tx('t_farm')),'p',A.farm.x,Y1(A.farm.y)+5,A.farm.z,G_proj);
@@ -553,7 +574,7 @@ function start(d,S){
   hooks.push(()=>T3.forEach(t=>{t.e.innerHTML=t.fn();t.stale=true;}));
   // ---------- camera ----------
   const ctl=new THREE.OrbitControls(cam,renderer.domElement);
-  ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=2;ctl.maxDistance=1400;
+  ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=2;ctl.maxDistance=2200;
   let k=1;const cy=(st.zmax-zmin)/2;let anim=null;
   function fly(p,t,instant){p=new THREE.Vector3(...p);t=new THREE.Vector3(...t);
     if(instant||reduce){cam.position.copy(p);ctl.target.copy(t);ctl.update();return;}anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p,t1:t,s:performance.now()};}
@@ -567,8 +588,9 @@ function start(d,S){
         for(const t of tr){const px=t[0]-cx,pz=t[2]-cz,dx=tx0-cx,dz=tz0-cz,l2=dx*dx+dz*dz,q=Math.max(0,Math.min(1,(px*dx+pz*dz)/l2)),ex2=px-q*dx,ez2=pz-q*dz;if(q<.85&&ex2*ex2+ez2*ez2<(t[4]+.6)**2)blk++;}
         const sc=blk*10+Math.abs(a)+Math.abs(r-16)*.1;if(!best||sc<best[0])best=[sc,cx,cz];}
       const [,cx,cz]=best;fly([cx,Math.max(Y(gh(cx,cz))+2.2,Y(u.floor)+1.2),cz],[tx0,Y(u.floor)+1.2,tz0],instant);}
+    else if(v==='wadi'){const w=ctx.userData.low||[-300,260,-100],dx=w[0],dz=w[2],dl=Math.hypot(dx,dz)||1;fly([w[0]+dx/dl*380,Y(w[1])+150,w[2]+dz/dl*380],[w[0]*.45,Y(w[1])+25,w[2]*.45],instant);}
     else if(v==='low'){const e=vstate.low;fly([e[0]-30,Y(gh(e[0],e[2]))+16,e[2]+40],[20,cy+4,-10],instant);}}
-  ['all','top','plat','deck','low'].forEach(v=>$('w-'+v).onclick=()=>view(v));
+  ['all','top','plat','deck','low','wadi'].forEach(v=>$('w-'+v).onclick=()=>view(v));
   function size(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   const ro=new ResizeObserver(size);ro.observe(fig);size();
   // ---------- controls ----------
@@ -578,6 +600,7 @@ function start(d,S){
   for(const [id,gp] of Object.entries(LAY))$(id).onchange=e=>{gp.visible=e.target.checked;};
   $('l-lines').onchange=e=>{lines.visible=e.target.checked;};
   $('l-tags').onchange=e=>{tags.style.display=e.target.checked?'':'none';};
+  $('l-ctx').onchange=e=>{ctx.visible=e.target.checked;walls.visible=!e.target.checked;};
   let rbT=0;const rebuild=()=>{K=k;placeRidge();buildFixed();buildVariant(cur);};
   $('exag').oninput=e=>{k=+e.target.value;grp.scale.y=k;$('exv').textContent=nf(k,1);const dy=cy*k-ctl.target.y;ctl.target.y+=dy;cam.position.y+=dy;clearTimeout(rbT);rbT=setTimeout(rebuild,180);};
   // ---------- readout ----------
@@ -623,7 +646,7 @@ function start(d,S){
     const ang=Math.atan2((vb.x-va.x)*Wd,(vb.y-va.y)*Hd);needle.setAttribute('transform',`rotate(${ang*180/Math.PI})`);nlab.setAttribute('transform',`translate(${Math.sin(ang)*16} ${-Math.cos(ang)*16})`);
     const placed=[],camD=cam.position.distanceTo(ctl.target);
     const PRI={u:0,r:1,w:1,p:2,c:4};if(tags.style.display!=='none')for(const t of [...T3].sort((x,y)=>PRI[x.e.classList[1]]-PRI[y.e.classList[1]])){
-      const hide=(t.lines&&!lines.visible)||(t.layer&&!t.layer.visible)||(!t.layer&&!t.lines&&false);
+      const hide=(t.ctx&&!ctx.visible)||(t.lines&&!lines.visible)||(t.layer&&!t.layer.visible)||(!t.layer&&!t.lines&&false);
       if(hide){t.e.style.display='none';continue;}
       const p=t.v.clone();p.y*=k;if(p.distanceTo(cam.position)>camD*4+60){t.e.style.display='none';continue;}p.project(cam);
       if(p.z>1||Math.abs(p.x)>1.05||Math.abs(p.y)>1.05){t.e.style.display='none';continue;}
@@ -637,7 +660,7 @@ function start(d,S){
   window.__T={setK:v=>{const el=$('exag');el.value=v;el.oninput({target:el});},view:v=>view(v,true),variant:k2=>{$('v'+k2).checked=true;buildVariant(k2);},paint,cam:(p,t)=>{anim=null;cam.position.set(...p);ctl.target.set(...t);ctl.update();},ready:true};
 }
 const acc={};
-Promise.all([getJSON('terrain.json',acc),getJSON('site.json',acc)]).then(([d,s])=>start(d,s)).catch(e=>{const l=$('load');if(l)l.textContent=tx('fail')+' ('+e.message+').';console.error(e);});
+Promise.all([getJSON('terrain.json',acc),getJSON('site.json',acc),getJSON('context.json',acc)]).then(([d,s,c])=>start(d,s,c)).catch(e=>{const l=$('load');if(l)l.textContent=tx('fail')+' ('+e.message+').';console.error(e);});
 }
 </script>
 </body>
