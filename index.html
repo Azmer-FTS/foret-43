@@ -36,7 +36,7 @@ h2{font-size:28px;line-height:1.1;margin:0 0 12px;text-wrap:balance}
 .stage{padding-top:0}
 .pick{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-bottom:12px}
 .pick b{font-weight:600}
-.fig{position:relative;height:clamp(420px,70vh,760px);background:radial-gradient(ellipse at 50% 60%,var(--panel),var(--bg) 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);touch-action:none}
+.fig{position:relative;height:clamp(420px,70vh,760px);background:linear-gradient(light-dark(#c9d1d7,#2a3036),light-dark(#eef0ef,#15181a) 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);touch-action:none}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
 .tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -186,6 +186,7 @@ th.on{color:var(--ink)}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 {
 // ---------- text, French and Hebrew ----------
@@ -208,19 +209,19 @@ t_ridge:'Barre rocheuse (position approximative)',t_access:'Accès (à confirmer
 t_hi:'Point haut {a} m',t_lo:'Point bas {a} m',t_431:'Parcelle 43/1 (hors projet)',t_road:'Route 43/3',
 z_wood:'Bois naturel',z_open:'Clairière',z_road:'Route 43/3',interp:'interpolé',
 r_terrain:'<b>{a} m</b> · pente {s} % · {z}',
-r_unit:'<b>Hébergement {id}</b> · {name} · {m2} m² · {beds} couchages · pilotis jusqu\'à {st} m · sol à {g} m',
+r_unit:'<b>Hébergement {id}</b> · {name} · {m2} m² · {beds} couchages · {f} % sur dalle · piliers jusqu\'à {st} m · sol à {g} m',
 lg_wood:'Bois naturel',lg_open:'Clairière',lg_road:'Route 43/3',lg_interp:'Zone interpolée',lg_431:'Limite de la parcelle 43/1',lg_path:'Sentier',lg_water:'Ruisseau',
 sl:['Moins de 10 %','10 à 20 %','20 à 35 %','Plus de 35 %'],
 mS:'E07 simple',mL:'V09 grand',mD:'Duplex',
 prog_h:'Tout l\'accueil tient sur la clairière existante',
 prog:[['Pavillon léger','≈ 18 × 9 m avec terrasse couverte : restaurant ou salle des petits-déjeuners, et un mini-market de ≈ 6 × 5 m. Construction légère, sur la clairière, face à la vue.'],
-['Parking','{bays} places en gravier sur la clairière, près de l\'accès au nord. Aucune voiture dans la forêt.'],
+['Parking','{bays} places en gravier sur la clairière, près de l\'accès au nord. Aucune voiture dans la forêt. Le pavillon est au fond du plateau, contre la limite est.'],
 ['Bassin et ruisseau','Un bassin de ≈ 9 × 5 m avec des poissons à l\'entrée. L\'eau descend jusqu\'en bas du terrain par un ruisseau en lacets de ≈ {s} m, avec de petites cascades, puis une pompe la remonte.'],
-['Petite ferme','≈ 22 × 16 m clôturés, quelques chèvres et poules, un abri. À taille humaine.'],
-['Hébergements sur pilotis','Posés comme des rayons de soleil autour du pavillon, tournés vers la pente. L\'arrière repose sur le sol, l\'avant est porté par des pilotis (jusqu\'à {st} m) pour la vue. Aucun ne fait face à la terrasse d\'un autre.'],
+['Petite ferme','≈ 16 × 11 m clôturés, quelques chèvres et poules, un abri. À taille humaine.'],
+['Hébergements posés sur la pente','Disposés comme des rayons de soleil depuis le plateau, tournés vers la pente. La moitié aux trois quarts arrière de chaque hébergement repose sur une petite dalle creusée dans la pente à la pelleteuse ; l\'avant avance en porte-à-faux sur des piliers (jusqu\'à {st} m) pour la vue. Aucun ne fait face à la terrasse d\'un autre.'],
 ['Sentiers fleuris','Des sentiers de 1,5 m qui serpentent entre les arbres. Plantes locales le long des sentiers : romarin, sauge, lavande, ciste, anémone, genêt.']],
-units_h:'Les hébergements de la variante',units_cap:'Pilotis : hauteur maximale sous le plancher. Altitude : sol au centre de l\'hébergement. Duplex : deux niveaux, ≈ 70 m².',
-u_cols:['N°','Modèle','Surface','Couchages','Pilotis','Altitude'],
+units_h:'Les hébergements de la variante',units_cap:'Sur dalle : part de la longueur posée sur la dalle creusée dans la pente. Piliers : hauteur maximale sous l\'avant. Altitude : sol au centre. Duplex : deux niveaux, ≈ 70 m².',
+u_cols:['N°','Modèle','Surface','Couchages','Sur dalle','Piliers','Altitude'],
 cmp_h:'Trois variantes, la même forêt',
 cmp_cap:'Arbres touchés : arbres de la forêt modélisée dont le tronc tombe sous un hébergement, un sentier ou le ruisseau. Chiffre indicatif : sur place, chaque hébergement sera ajusté entre les vrais arbres.',
 cmp_rows:[['n','Hébergements'],['beds','Couchages'],['m2','Surface habitable (m²)'],['foot','Hébergements et terrasses (m²)'],['foot_pct','Part de la parcelle (%)'],['path','Sentiers (m)'],['wood_pct','Part de la forêt touchée, sentiers compris (%)'],['dmin','Distance minimale entre hébergements (m)'],['bays','Places de parking'],['trees_cut','Arbres touchés (indicatif)']],
@@ -230,9 +231,9 @@ z_cols:['Zone','Surface','Pente moy.','Altitude'],
 meth_h:'Comment cette maquette est construite, et ses limites',
 meth:['<b>Relief :</b> courbes de niveau du plan de division de 2004 (une par mètre), calées sur la grille ITM et sur les points RTK du relevé de 2026 (+180 m, écart sous 1 m sauf deux points à 1,5 et 2,7 m).',
 '<b>Contour :</b> relevé RTK de 2026. Surface modélisée 33 508 m², 0,6 % de moins que le chiffre officiel. La parcelle 43/1 (9 060 m², à l\'est du trait rouge) est hors projet.',
-'<b>Forêt, buissons et rochers :</b> illustration générée d\'après la photo aérienne et les photos du site (arbres de 3 à 6 m, couvert dense par plaques). Ce ne sont pas les arbres réels. Les photos de drone permettront de placer chaque hébergement entre les vrais arbres.',
+'<b>Forêt, buissons et rochers :</b> illustration générée d\'après la photo aérienne et les photos du site (chênes à plusieurs troncs de 3 à 6 m, sol de feuilles brun-rouge, dalles de calcaire). Ce ne sont pas les arbres réels. Les photos de drone permettront de placer chaque hébergement entre les vrais arbres.',
 '<b>Barre rocheuse :</b> position approximative, déduite de la bande la plus raide au milieu du terrain et de la photo aérienne.',
-'<b>Hébergements :</b> à l\'échelle des modèles fournis : E07 11,5 × 3,3 m (38 m²), V09 12,5 × 4 m (50 m²), duplex ≈ 70 m² sur deux niveaux. Hauteur des pilotis calculée sur le relief.',
+'<b>Hébergements :</b> à l\'échelle des modèles fournis : E07 11,5 × 3,3 m (38 m²), V09 12,5 × 4 m (50 m²), duplex ≈ 70 m² sur deux niveaux. Pour chacun, on garde la plus grande dalle possible (75 % de la longueur, au moins 50 %) sans creuser plus de 2,6 m ; la hauteur des piliers de l\'avant est calculée sur le relief.',
 '<b>Sentiers et ruisseau :</b> tracés automatiquement sur le relief. Les sentiers restent autour de 12 à 15 % de pente quand c\'est possible ; le ruisseau descend en lacets avec de petites cascades.',
 '<b>Pavillon, ferme, bassin, parking :</b> tailles indicatives. L\'accès au parking par le nord est à confirmer.',
 'Cette maquette sert à présenter l\'idée. Elle ne remplace ni un relevé des arbres, ni une étude technique.'],
@@ -255,19 +256,19 @@ t_ridge:'רצועת סלע (מיקום משוער)',t_access:'גישה (לבדי
 t_hi:'הנקודה הגבוהה {a} מ\'',t_lo:'הנקודה הנמוכה {a} מ\'',t_431:'חלקה 43/1 (מחוץ לפרויקט)',t_road:'דרך 43/3',
 z_wood:'חורשה טבעית',z_open:'שטח פתוח',z_road:'דרך 43/3',interp:'משוחזר',
 r_terrain:'<b>{a} מ\'</b> · שיפוע {s}% · {z}',
-r_unit:'<b>יחידה {id}</b> · {name} · {m2} מ"ר · {beds} מקומות לינה · עמודים עד {st} מ\' · קרקע בגובה {g} מ\'',
+r_unit:'<b>יחידה {id}</b> · {name} · {m2} מ"ר · {beds} מקומות לינה · {f}% על משטח · עמודים עד {st} מ\' · קרקע בגובה {g} מ\'',
 lg_wood:'חורשה טבעית',lg_open:'שטח פתוח',lg_road:'דרך 43/3',lg_interp:'אזור משוחזר',lg_431:'גבול חלקה 43/1',lg_path:'שביל',lg_water:'פלג מים',
 sl:['פחות מ-10%','10% עד 20%','20% עד 35%','יותר מ-35%'],
 mS:'E07 רגילה',mL:'V09 גדולה',mD:'דופלקס',
 prog_h:'כל שטחי הקבלה נמצאים בשטח הפתוח הקיים',
 prog:[['ביתן קל','כ-18 × 9 מ\' עם מרפסת מקורה: מסעדה או חדר אוכל לארוחות בוקר, ומינימרקט של כ-6 × 5 מ\'. בנייה קלה, בשטח הפתוח, מול הנוף.'],
-['חניה','{bays} מקומות חניה מחצץ בשטח הפתוח, ליד הגישה מצפון. אין רכבים בתוך החורשה.'],
+['חניה','{bays} מקומות חניה מחצץ בשטח הפתוח, ליד הגישה מצפון. אין רכבים בתוך החורשה. הביתן נמצא בקצה הרחבה, ליד הגבול המזרחי.'],
 ['בריכה ופלג מים','בריכת נוי של כ-9 × 5 מ\' עם דגים בכניסה. המים יורדים עד תחתית השטח בפלג מתפתל של כ-{s} מ\', עם מפלים קטנים, ומשאבה מחזירה אותם למעלה.'],
-['חווה קטנה','כ-22 × 16 מ\' מגודרים, כמה עזים ותרנגולות ומחסה. בקנה מידה אנושי.'],
-['יחידות אירוח על עמודים','מסודרות כמו קרני שמש סביב הביתן ופונות אל המדרון. החלק האחורי נשען על הקרקע, והחלק הקדמי נישא על עמודים (עד {st} מ\') בשביל הנוף. אף יחידה אינה פונה אל המרפסת של יחידה אחרת.'],
+['חווה קטנה','כ-16 × 11 מ\' מגודרים, כמה עזים ותרנגולות ומחסה. בקנה מידה אנושי.'],
+['יחידות אירוח על המדרון','מסודרות כמו קרני שמש מהרחבה ופונות אל המדרון. מחצית עד שלושה רבעים מהחלק האחורי של כל יחידה נשענים על משטח בטון קטן שנחפר במדרון בעזרת מחפר; החלק הקדמי בולט מעל המדרון על עמודים (עד {st} מ\') בשביל הנוף. אף יחידה אינה פונה אל המרפסת של יחידה אחרת.'],
 ['שבילים פורחים','שבילים ברוחב 1.5 מ\' שמתפתלים בין העצים. צמחייה מקומית לאורכם: רוזמרין, מרווה, לבנדר, לוטם, כלנית, רתם.']],
-units_h:'יחידות האירוח בחלופה',units_cap:'עמודים: הגובה המרבי מתחת לרצפה. גובה: הקרקע במרכז היחידה. דופלקס: שתי קומות, כ-70 מ"ר.',
-u_cols:['מס\'','דגם','שטח','מקומות לינה','עמודים','גובה'],
+units_h:'יחידות האירוח בחלופה',units_cap:'על משטח: החלק מאורך היחידה שנשען על המשטח החפור במדרון. עמודים: הגובה המרבי מתחת לחלק הקדמי. גובה: הקרקע במרכז. דופלקס: שתי קומות, כ-70 מ"ר.',
+u_cols:['מס\'','דגם','שטח','מקומות לינה','על משטח','עמודים','גובה'],
 cmp_h:'שלוש חלופות, אותה חורשה',
 cmp_cap:'עצים מושפעים: עצים בחורשה המדומה שהגזע שלהם נופל מתחת ליחידה, לשביל או לפלג. נתון אינדיקטיבי בלבד: בשטח, כל יחידה תמוקם בין העצים האמיתיים.',
 cmp_rows:[['n','יחידות אירוח'],['beds','מקומות לינה'],['m2','שטח בנוי (מ"ר)'],['foot','יחידות ומרפסות (מ"ר)'],['foot_pct','חלק מהחלקה (%)'],['path','שבילים (מ\')'],['wood_pct','חלק מהחורשה שמושפע, כולל שבילים (%)'],['dmin','מרחק מינימלי בין יחידות (מ\')'],['bays','מקומות חניה'],['trees_cut','עצים מושפעים (אינדיקטיבי)']],
@@ -277,9 +278,9 @@ z_cols:['אזור','שטח','שיפוע ממוצע','גובה'],
 meth_h:'איך נבנה המודל, ומה המגבלות שלו',
 meth:['<b>פני השטח:</b> קווי גובה מתשריט החלוקה משנת 2004 (קו לכל מטר), מותאמים לרשת ITM ולנקודות ה-RTK של מדידת 2026 (תוספת של 180 מ\'; סטייה קטנה ממטר, למעט שתי נקודות עם 1.5 ו-2.7 מ\').',
 '<b>גבולות:</b> מדידת RTK משנת 2026. שטח המודל 33,508 מ"ר, 0.6% פחות מהשטח הרשמי. חלקה 43/1 (9,060 מ"ר, ממזרח לקו האדום) מחוץ לפרויקט.',
-'<b>חורשה, שיחים וסלעים:</b> הדמיה שנוצרה לפי תצלום האוויר והתמונות מהשטח (עצים בגובה 3 עד 6 מ\', כיסוי צפוף בכתמים). אלה אינם העצים האמיתיים. תצלומי רחפן יאפשרו למקם כל יחידה בין העצים האמיתיים.',
+'<b>חורשה, שיחים וסלעים:</b> הדמיה שנוצרה לפי תצלום האוויר והתמונות מהשטח (אלונים רב-גזעיים בגובה 3 עד 6 מ\', קרקע מכוסה עלים בגוון חום-אדמדם, משטחי סלע גיר). אלה אינם העצים האמיתיים. תצלומי רחפן יאפשרו למקם כל יחידה בין העצים האמיתיים.',
 '<b>רצועת הסלע:</b> מיקום משוער, לפי הרצועה התלולה ביותר באמצע השטח ולפי תצלום האוויר.',
-'<b>יחידות האירוח:</b> בקנה מידה של הדגמים שנשלחו: E07 בגודל 11.5 × 3.3 מ\' (38 מ"ר), V09 בגודל 12.5 × 4 מ\' (50 מ"ר), דופלקס של כ-70 מ"ר בשתי קומות. גובה העמודים חושב לפי פני השטח.',
+'<b>יחידות האירוח:</b> בקנה מידה של הדגמים שנשלחו: E07 בגודל 11.5 × 3.3 מ\' (38 מ"ר), V09 בגודל 12.5 × 4 מ\' (50 מ"ר), דופלקס של כ-70 מ"ר בשתי קומות. לכל יחידה נבחר המשטח הגדול ביותר (75% מהאורך, לפחות 50%) בלי לחפור יותר מ-2.6 מ\'; גובה העמודים בחלק הקדמי חושב לפי פני השטח.',
 '<b>שבילים ופלג המים:</b> שורטטו אוטומטית לפי פני השטח. השבילים שומרים על שיפוע של כ-12 עד 15% במידת האפשר; הפלג יורד בפיתולים עם מפלים קטנים.',
 '<b>ביתן, חווה, בריכה וחניה:</b> מידות משוערות. הגישה לחניה מצפון טעונה בדיקה.',
 'המודל נועד להציג את הרעיון. הוא אינו מחליף סקר עצים או תכנון הנדסי.'],
@@ -301,7 +302,7 @@ $('lang').onclick=()=>{const n=L==='fr'?'he':'fr';try{history.replaceState(null,
 addEventListener('hashchange',()=>setLang(location.hash==='#he'?'he':'fr'));
 $('load').textContent=tx('load');
 
-const CL={wood:[86,105,47],open:[196,180,112],road:[167,156,136],pale:[214,210,198]};
+const CL={wood:[96,74,58],open:[118,128,78],road:[190,176,148],pale:[214,210,198]};
 const SLC=['#8db45a','#e2c454','#e0883a','#b5362c'];
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const ALT=['#3e5a2a','#7c8f3f','#c9b866','#ecdfb4'].map(hex);
@@ -329,12 +330,14 @@ function start(d,S){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
   fig.prepend(renderer.domElement);
   const scene=new THREE.Scene();
   const cam=new THREE.PerspectiveCamera(34,1,.5,5000);
-  scene.add(new THREE.HemisphereLight(0xf4f6ff,0x6b6248,.62));
-  const sun=new THREE.DirectionalLight(0xfff3df,1.05);sun.position.set(-160,230,-120);sun.target.position.set(-10,10,20);scene.add(sun.target);
+  const envTex=new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(),.04).texture;
+  scene.fog=new THREE.Fog(0xdfe3e4,700,1900);
+  scene.add(new THREE.HemisphereLight(0xe2e8ee,0x4e4234,.7));
+  const sun=new THREE.DirectionalLight(0xfff1de,1.0);sun.position.set(-160,230,-120);sun.target.position.set(-10,10,20);scene.add(sun.target);
   sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);
   Object.assign(sun.shadow.camera,{left:-210,right:210,top:210,bottom:-210,near:10,far:800});sun.shadow.bias=-.0006;sun.shadow.normalBias=.4;scene.add(sun);
   const grp=new THREE.Group();scene.add(grp);
@@ -343,7 +346,11 @@ function start(d,S){
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(I,1));g.computeVertexNormals();
   const col=new Float32Array(nv*3);g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  const terr=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
+  {const uv=new Float32Array(nv*2);for(let i=0;i<nv;i++){uv[2*i]=pos[3*i]/4;uv[2*i+1]=pos[3*i+2]/4;}g.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
+  const detail=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#ebebeb';x.fillRect(0,0,256,256);
+    for(let i=0;i<2600;i++){const v=150+Math.random()*105|0,r=.6+Math.random()*2.6;x.fillStyle=`rgb(${v},${v},${v})`;x.beginPath();x.ellipse(Math.random()*256,Math.random()*256,r,r*(.4+Math.random()*.6),Math.random()*3,0,7);x.fill();}
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;})();
+  const terr=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,map:detail,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
   terr.receiveShadow=true;grp.add(terr);
   const wp=[],wi=[];
   for(let i=0;i<nb;i++){const x=pos[3*i],y=pos[3*i+1],z=pos[3*i+2];wp.push(x,y,z,x,-4,z);}
@@ -372,14 +379,14 @@ function start(d,S){
     g.attributes.color.needsUpdate=true;legend();}
   function legend(){const sw=(c,t)=>`<span><i style="background:${c}"></i>${esc(t)}</span>`;
     const tail=sw('#c8ad84',tx('lg_path'))+sw('#2f86b8',tx('lg_water'))+sw('rgb(214,210,198)',tx('lg_interp'))+sw('#d7261e',tx('lg_431'));
-    $('legend').innerHTML=(mode==='occ'?sw('rgb(86,105,47)',tx('lg_wood'))+sw('rgb(196,180,112)',tx('lg_open'))+sw('rgb(167,156,136)',tx('lg_road'))
+    $('legend').innerHTML=(mode==='occ'?sw('rgb(96,74,58)',tx('lg_wood'))+sw('rgb(118,128,78)',tx('lg_open'))+sw('rgb(190,176,148)',tx('lg_road'))
       :mode==='slope'?TX[L].sl.map((s,i)=>sw(SLC[i],s)).join('')
       :sw('#3e5a2a',nf(zmin)+' m')+sw('#7c8f3f','')+sw('#c9b866','')+sw('#ecdfb4',nf(st.zmax)+' m'))+tail;}
   // ---------- shared helpers ----------
   let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   const jitter=(geo,amp)=>{const p=geo.attributes.position,m=new Map();for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();
       if(!m.has(k))m.set(k,1+(rnd()-.5)*amp);const f=m.get(k);p.setXYZ(i,p.getX(i)*f,p.getY(i)*f,p.getZ(i)*f);}geo.computeVertexNormals();return geo;};
-  const merge=geos=>{const arr=[];for(const q of geos){const n=q.index?q.toNonIndexed():q;arr.push(...n.attributes.position.array);}const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));m.computeVertexNormals();return m;};
+  const merge=geos=>{const arr=[],uv=[];for(const q of geos){const n=q.index?q.toNonIndexed():q;arr.push(...n.attributes.position.array);if(n.attributes.uv)uv.push(...n.attributes.uv.array);else for(let i=0;i<n.attributes.position.count;i++)uv.push(0,0);}const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));m.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));m.computeVertexNormals();return m;};
   const std=(c,o={})=>lin(new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9,metalness:0},o)));
   const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V3=new THREE.Vector3(),SC=new THREE.Vector3(),E=new THREE.Euler(),CO=new THREE.Color();
   const setI=(mesh,i,x,y,z,sx,sy,sz,ry=0,c=null)=>{E.set(0,ry,0);Q.setFromEuler(E);M4.compose(V3.set(x,y,z),Q,SC.set(sx,sy,sz));mesh.setMatrixAt(i,M4);if(c)mesh.setColorAt(i,CO.set(c).convertSRGBToLinear());};
@@ -387,30 +394,36 @@ function start(d,S){
   const tint=(c,v)=>{CO.set(c);CO.offsetHSL((rnd()-.5)*.02,(rnd()-.5)*.08,(rnd()-.5)*v);return CO.getHex();};
   // ---------- forest ----------
   const G_forest=new THREE.Group(),G_rocks=new THREE.Group();W.add(G_forest,G_rocks);
-  const crownGeo=merge([jitter(new THREE.IcosahedronGeometry(1,1),.28),jitter(new THREE.IcosahedronGeometry(.62,0),.3).translate(.5,.25,.2),jitter(new THREE.IcosahedronGeometry(.6,0),.3).translate(-.45,.2,-.3)]);
-  const trunkGeo=new THREE.CylinderGeometry(.1,.17,1,5).translate(0,.5,0);
-  const crowns=inst(crownGeo,std(0xffffff,{flatShading:true}),S.trees.length),trunks=inst(trunkGeo,std(0x5a4632),S.trees.length,false);
-  const SPC=[0x3b5226,0x58652c,0x2f4a26];
-  const bushGeo=jitter(new THREE.IcosahedronGeometry(1,0),.35);
-  const bushes=inst(bushGeo,std(0xffffff,{flatShading:true}),S.bushes.length,false);
-  const BC=[0x4d5e2c,0x6b7038,0x5d6a3a,0x7b7f5a];
-  const rockGeo=jitter(new THREE.DodecahedronGeometry(1,0),.35);
-  const rocks=inst(rockGeo,std(0xffffff,{flatShading:true,roughness:1}),S.rocks.length);
+  const leafTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+    for(let i=0;i<2600;i++){const v=150+Math.random()*60|0;x.fillStyle=`rgb(${v},${v+6},${v-12})`;x.save();x.translate(Math.random()*256,Math.random()*256);x.rotate(Math.random()*6.3);x.beginPath();x.ellipse(0,0,4.5,2,0,0,7);x.fill();x.restore();}
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;})();
+  const leafMat=()=>lin(new THREE.MeshStandardMaterial({color:0xffffff,map:leafTex,alphaTest:.45,side:THREE.DoubleSide,roughness:.95,metalness:0}));
+  const lump=(r,x,y,z)=>{const q=jitter(new THREE.IcosahedronGeometry(r,1),.3);q.translate(x,y,z);q.scale(1,.78,1);return q;};
+  const crownGeo=(()=>{const a=[lump(.72,0,0,0)];for(let i=0;i<6;i++){const t=i/6*6.28+rnd(),r=.42+rnd()*.25;a.push(lump(.42+rnd()*.2,Math.cos(t)*r,(rnd()-.35)*.45,Math.sin(t)*r));}return merge(a);})();
+  const stem=(ax,az,len)=>{const q=new THREE.CylinderGeometry(.055,.1,len,5).translate(0,len/2,0);q.rotateX(az);q.rotateZ(ax);return q;};
+  const trunkGeo=merge([stem(.18,.05,1),stem(-.22,.12,.95),stem(.05,-.25,.9)]);
+  const crowns=inst(crownGeo,leafMat(),S.trees.length),trunks=inst(trunkGeo,std(0x4d463d,{roughness:1}),S.trees.length,false);
+  const SPC=[0x6a7a4a,0x53663a,0x465c32];
+  const bushGeo=merge([lump(.8,0,0,0),lump(.55,.55,-.1,.2),lump(.5,-.5,-.15,-.25)]);
+  const bushes=inst(bushGeo,leafMat(),S.bushes.length,false);
+  const BC=[0x76805a,0x606e46,0x828a64,0x56643c];
+  const rockGeo=jitter(new THREE.DodecahedronGeometry(1,1),.28);
+  const rocks=inst(rockGeo,std(0xffffff,{roughness:1}),S.rocks.length);
   const ridge=inst(jitter(new THREE.BoxGeometry(1,1,1,2,2,2),.22),std(0xffffff,{flatShading:true,roughness:1}),S.ridge.length);
-  const rgc=S.ridge.map(()=>tint(0xc4bdae,.1));const placeRidge=()=>{S.ridge.forEach((r,i)=>setI(ridge,i,r[0],Y(r[1])+r[4]/2-.45,r[2],r[3],r[4],r[5],-r[6],rgc[i]));ridge.instanceMatrix.needsUpdate=true;if(ridge.instanceColor)ridge.instanceColor.needsUpdate=true;};placeRidge();
+  const rgc=S.ridge.map(()=>tint(0xb2ada0,.08));const placeRidge=()=>{S.ridge.forEach((r,i)=>setI(ridge,i,r[0],Y(r[1])+r[4]/2-.45,r[2],r[3],r[4],r[5],-r[6],rgc[i]));ridge.instanceMatrix.needsUpdate=true;if(ridge.instanceColor)ridge.instanceColor.needsUpdate=true;};placeRidge();
   G_forest.add(crowns,trunks,bushes);G_rocks.add(rocks,ridge);
-  const tcol=S.trees.map(t=>tint(SPC[t[5]],.07)),bcol=S.bushes.map(b=>tint(BC[Math.floor(rnd()*4)],.08)),rcol=S.rocks.map(()=>tint(0xbab3a3,.12));
+  const tcol=S.trees.map(t=>tint(SPC[t[5]],.07)),bcol=S.bushes.map(b=>tint(BC[Math.floor(rnd()*4)],.08)),rcol=S.rocks.map(()=>tint(rnd()<.3?0x8f8e7a:0xaaa597,.1));
   function placeVeg(vi){let n=0;
     S.trees.forEach((t,i)=>{if((t[6]>>vi)&1)return;const [x,a,z,h,r]=t,th=h*.36;
-      setI(trunks,n,x,Y(a)-.2,z,1+r*.08,th+.6,1+r*.08,0);setI(crowns,n,x,Y(a)+th+(h-th)*.45,z,r,(h-th)*.58,r,i,tcol[i]);n++;});
+      setI(trunks,n,x,Y(a)-.2,z,.8+r*.15,th+.8,.8+r*.15,i);setI(crowns,n,x,Y(a)+th+(h-th)*.42,z,r*1.12,(h-th)*.66,r*1.12,i,tcol[i]);n++;});
     crowns.count=trunks.count=n;n=0;
-    S.bushes.forEach((b,i)=>{if((b[4]>>vi)&1)return;setI(bushes,n,b[0],Y(b[1])+b[3]*.35,b[2],b[3],b[3]*.7,b[3],i,bcol[i]);n++;});bushes.count=n;n=0;
-    S.rocks.forEach((r,i)=>{if((r[5]>>vi)&1)return;setI(rocks,n,r[0],Y(r[1])+r[3]*.12,r[2],r[3],r[3]*.55,r[3]*.8,r[4],rcol[i]);n++;});rocks.count=n;
+    S.bushes.forEach((b,i)=>{if((b[4]>>vi)&1)return;setI(bushes,n,b[0],Y(b[1])+b[3]*.45,b[2],b[3]*1.1,b[3]*.85,b[3]*1.1,i,bcol[i]);n++;});bushes.count=n;n=0;
+    S.rocks.forEach((r,i)=>{if((r[5]>>vi)&1)return;setI(rocks,n,r[0],Y(r[1])+r[3]*.05,r[2],r[3]*1.2,r[3]*.38,r[3]*.9,r[4],rcol[i]);n++;});rocks.count=n;
     for(const m of [crowns,trunks,bushes,rocks]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}}
   // ---------- fixed amenities on the plateau ----------
   const G_proj=new THREE.Group();W.add(G_proj);
-  const MAT={white:std(0xf2f2ee,{roughness:.32,metalness:.15}),glass:std(0x1f2c35,{roughness:.08,metalness:.7}),dark:std(0x2b2d2f,{roughness:.6}),
-    wood:std(0xa27b50),wood2:std(0x8a6a45),roof:std(0xe4e1d9,{roughness:.7}),stone:std(0xcfc6b3,{roughness:1}),steel:std(0x8a8f93,{roughness:.5,metalness:.5}),
+  const MAT={white:std(0xe6e6e1,{roughness:.3,metalness:.45,envMap:envTex,envMapIntensity:.9}),glass:std(0x34444e,{roughness:.05,metalness:.75,envMap:envTex,envMapIntensity:1.2}),frame:std(0x1c1d1f,{roughness:.5}),concrete:std(0xb9b5ad,{roughness:1}),wall:std(0xcfc7b5,{roughness:1}),dark:std(0x2b2d2f,{roughness:.6}),
+    wood:std(0x8a6545),wood2:std(0x8a6a45),roof:std(0xe4e1d9,{roughness:.7}),stone:std(0xcfc6b3,{roughness:1}),steel:std(0x8a8f93,{roughness:.5,metalness:.5}),
     rail:lin(new THREE.MeshStandardMaterial({color:0xcfe3ea,transparent:true,opacity:.28,roughness:.1,depthWrite:false})),
     water:lin(new THREE.MeshStandardMaterial({color:0x2f86b8,roughness:.15,metalness:.1,transparent:true,opacity:.86})),gravel:std(0xd3c9b4,{roughness:1}),
     line:new THREE.MeshBasicMaterial({color:0xffffff}),fish:lin(new THREE.MeshBasicMaterial({color:0xff7a1a})),goat:std(0xe9e4d8),goat2:std(0x7a5a3c),hen:std(0xf4efe6),hen2:std(0xa0522d),fence:std(0x7d6448)};
@@ -461,7 +474,9 @@ function start(d,S){
     const geo=new THREE.ExtrudeGeometry(s,{depth:Lg,bevelEnabled:false,curveSegments:8});geo.translate(0,0,-Lg/2);geo.rotateY(Math.PI/2);return capGeoC[k]=geo;}
   function capsule(par,Lg,Wd,Hh,x,y,z,ry,glassBoth=false){const c=new THREE.Group();c.position.set(x,y,z);c.rotation.y=ry;par.add(c);
     const b=new THREE.Mesh(capsuleGeo(Lg,Wd,Hh),MAT.white);b.castShadow=b.receiveShadow=true;c.add(b);
-    const gf=new THREE.Mesh(new THREE.PlaneGeometry(Wd*.84,Hh*.74),MAT.glass);gf.rotation.y=Math.PI/2;gf.position.set(Lg/2+.02,Hh*.5,0);c.add(gf);
+    const fr=new THREE.Mesh(new THREE.PlaneGeometry(Wd*.92,Hh*.84),MAT.frame);fr.rotation.y=Math.PI/2;fr.position.set(Lg/2+.015,Hh*.5,0);c.add(fr);
+    const gf=new THREE.Mesh(new THREE.PlaneGeometry(Wd*.84,Hh*.74),MAT.glass);gf.rotation.y=Math.PI/2;gf.position.set(Lg/2+.03,Hh*.5,0);c.add(gf);
+    for(const sx of [-Lg*.18,Lg*.22]){const sm=box(.05,.03,Wd+.02,MAT.frame,sx,Hh-.02,0,c);sm.castShadow=false;}
     if(glassBoth){const g2=gf.clone();g2.rotation.y=-Math.PI/2;g2.position.x=-Lg/2-.02;c.add(g2);}
     else{const dr=new THREE.Mesh(new THREE.PlaneGeometry(1,2.1),MAT.dark);dr.rotation.y=-Math.PI/2;dr.position.set(-Lg/2-.02,1.15,0);c.add(dr);}
     for(const sd of [-1,1]){const w=box(Lg*.5,.95,.04,MAT.glass,Lg*.08,Hh*.55,sd*(Wd/2+.005),c);w.castShadow=false;}
@@ -470,12 +485,12 @@ function start(d,S){
     const r1=box(.04,1,Wd+.8,MAT.rail,x+len,.5,0,par),r2=box(len,1,.04,MAT.rail,x+len/2,.5,Wd/2+.4,par),r3=box(len,1,.04,MAT.rail,x+len/2,.5,-Wd/2-.4,par);
     for(const r of [r1,r2,r3])r.castShadow=false;box(.06,.06,Wd+.8,MAT.dark,x+len,1.02,0,par);}
   const stiltGeo=new THREE.CylinderGeometry(.11,.13,1,7).translate(0,.5,0);
-  let stilts=null,unitObjs=[],TU=[];
+  let stilts=null,unitObjs=[],TU=[];const pos0=pos.slice();
   function ribbon(pts,wd,lift,mat){const v=[],ix=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let dx=b[0]-a[0],dz=b[2]-a[2];const n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;
       for(const s of [-1,1]){const x=pts[i][0]-dz*wd/2*s,z=pts[i][2]+dx*wd/2*s;v.push(x,Y(Math.max(gh(x,z),pts[i][1]-.3))+lift,z);}
       if(i){const k=2*i;ix.push(k-2,k-1,k,k-1,k+1,k);}}
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.setIndex(ix);geo.computeVertexNormals();const m=new THREE.Mesh(geo,mat);m.receiveShadow=true;return m;}
-  const pathMat=std(0xc8ad84,{roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  const pathMat=std(0xa58e6e,{roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   const waterMat=lin(new THREE.MeshStandardMaterial({color:0x3a93c4,roughness:.2,metalness:.1,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
   const flGeo=new THREE.IcosahedronGeometry(.5,0),FLC=[0x8e6bbf,0x6f86c9,0xe28fb0,0xd93b3b,0xf2efe6,0xe8c23a];
   const carCols=[0xd9d9d9,0x2b2f36,0x8b1e1e,0x3d5a80,0xf0efe9,0x6f7377];
@@ -483,7 +498,16 @@ function start(d,S){
   function buildVariant(key){cur=key;const V=S.variants[key],vi=['10','15','18'].indexOf(key);
     for(const gp of [G_var,G_path,G_water,G_fl])while(gp.children.length){const o=gp.children.pop();o.traverse(n=>{if(n.geometry&&!Object.values(capGeoC).includes(n.geometry)&&n.geometry!==stiltGeo&&n.geometry!==flGeo)n.geometry.dispose();});}
     placeVeg(vi);unitObjs=[];const st=[];
+    pos.set(pos0);
+    V.units.forEach(u=>{const M=S.models[u.model],L0=u.model==='D'?11.5:M.L,W0=(u.model==='D'?3.5:M.W)/2+.9,ca=Math.cos(u.ang),sa=Math.sin(u.ang),a0=-L0/2-1.1,a1=-L0/2+u.slab*L0+.2,top=u.floor-.55-zmin;
+      for(let i=0;i<nv;i++){const dx=pos[3*i]-u.x,dz=pos[3*i+2]-u.z,a=dx*ca+dz*sa,b=-dx*sa+dz*ca;if(a>a0&&a<a1&&Math.abs(b)<W0&&pos[3*i+1]>top)pos[3*i+1]=top;}});
+    g.attributes.position.needsUpdate=true;g.computeVertexNormals();
     V.units.forEach(u=>{const M=S.models[u.model],grpU=new THREE.Group();grpU.position.set(u.x,Y(u.floor),u.z);grpU.rotation.y=-u.ang;G_var.add(grpU);
+      {const L0=u.model==='D'?11.5:M.L,W0=u.model==='D'?3.5:M.W,sl=u.slab*L0,cx=-L0/2+sl/2;
+        box(sl+.6,.4,W0+1,MAT.concrete,cx-.1,-.45,0,grpU);
+        if(u.cut>.3){const hgt=u.cut+.3;box(.35,hgt,W0+1.8,MAT.wall,-L0/2-.95,-.6+hgt/2-.05,0,grpU);
+          for(const sd of [-1,1]){const w=box(sl*.7,hgt*.55,.35,MAT.wall,-L0/2-.6+sl*.35,-.6+hgt*.27,sd*(W0/2+.9),grpU);}}
+        box(1.1,.18,1.2,MAT.concrete,-L0/2-.6,-.1,0,grpU);}
       if(u.model==='D'){capsule(grpU,11.5,3.5,3,0,0,0,0);capsule(grpU,9,3.5,3,2.5,3.05,0,Math.PI/2,true);deck(grpU,5.75,3.5);
         const ca=Math.cos(u.ang),sa=Math.sin(u.ang);for(const [lx,lz] of [[1.4,4.1],[3.6,4.1],[1.4,-4.1],[3.6,-4.1]]){const x=u.x+lx*ca-lz*sa,z=u.z+lx*sa+lz*ca;st.push([x,gh(x,z),z,u.floor+3.0]);}}
       else{capsule(grpU,M.L,M.W,M.Hh,0,0,0,0);deck(grpU,M.L/2,M.W);}
@@ -562,7 +586,7 @@ function start(d,S){
   function probe(ev){const r=renderer.domElement.getBoundingClientRect();mp.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);
     const hu=G_proj.visible?ray.intersectObjects(unitObjs,true)[0]:null,ht=ray.intersectObject(terr)[0];
     if(hu&&(!ht||hu.distance<=ht.distance+.5)){const u=hu.object.userData.unit,M=S.models[u.model];
-      $('read').innerHTML=tx('r_unit',{id:u.id,name:esc(TX[L]['m'+u.model]),m2:M.m2,beds:M.beds,st:nf(u.stilt,1),g:nf(u.ground)});return;}
+      $('read').innerHTML=tx('r_unit',{f:Math.round(u.slab*100),id:u.id,name:esc(TX[L]['m'+u.model]),m2:M.m2,beds:M.beds,st:nf(u.stilt,1),g:nf(u.ground)});return;}
     if(!ht)return;const f=ht.face,lp=grp.worldToLocal(ht.point.clone()),alt=lp.y+zmin;
     const tri=new THREE.Triangle(...[f.a,f.b,f.c].map(i=>new THREE.Vector3(pos[3*i],pos[3*i+1],pos[3*i+2])));const bc=new THREE.Vector3();tri.getBarycoord(lp,bc);
     const s=sl(f.a)*bc.x+sl(f.b)*bc.y+sl(f.c)*bc.z,ip=(TI[f.a]+TI[f.b]+TI[f.c])/3>128;
@@ -576,8 +600,8 @@ function start(d,S){
   function tables(){const V=vstate.V,s=V.stats;
     $('prog').innerHTML=TX[L].prog.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(String(b).replace('{bays}',s.bays).replace('{s}',nf(s.stream)).replace('{st}',nf(s.stilt_max,1)))}</li>`).join('');
     const uc=TX[L].u_cols;
-    $('units').innerHTML=`<thead><tr><th>${esc(uc[0])}</th><th>${esc(uc[1])}</th><th class="n">${esc(uc[2])}</th><th class="n">${esc(uc[3])}</th><th class="n">${esc(uc[4])}</th><th class="n">${esc(uc[5])}</th></tr></thead><tbody>`+
-      V.units.map(u=>{const M=S.models[u.model];return `<tr><td>${u.id}</td><td>${esc(TX[L]['m'+u.model])}</td><td class="n">${M.m2} ${L==='he'?'מ"ר':'m²'}</td><td class="n">${M.beds}</td><td class="n">${nf(u.stilt,1)} ${L==='he'?'מ\'':'m'}</td><td class="n">${nf(u.ground)} ${L==='he'?'מ\'':'m'}</td></tr>`;}).join('')+'</tbody>';
+    $('units').innerHTML=`<thead><tr><th>${esc(uc[0])}</th><th>${esc(uc[1])}</th><th class="n">${esc(uc[2])}</th><th class="n">${esc(uc[3])}</th><th class="n">${esc(uc[4])}</th><th class="n">${esc(uc[5])}</th><th class="n">${esc(uc[6])}</th></tr></thead><tbody>`+
+      V.units.map(u=>{const M=S.models[u.model];return `<tr><td>${u.id}</td><td>${esc(TX[L]['m'+u.model])}</td><td class="n">${M.m2} ${L==='he'?'מ"ר':'m²'}</td><td class="n">${M.beds}</td><td class="n">${pc(Math.round(u.slab*100))}</td><td class="n">${nf(u.stilt,1)} ${L==='he'?'מ\'':'m'}</td><td class="n">${nf(u.ground)} ${L==='he'?'מ\'':'m'}</td></tr>`;}).join('')+'</tbody>';
     const ks=['10','15','18'];
     $('cmp').innerHTML=`<thead><tr><th></th>${ks.map(k2=>`<th class="n${k2===cur?' on':''}">${k2}</th>`).join('')}</tr></thead><tbody>`+
       TX[L].cmp_rows.map(([f,lab])=>`<tr><td>${esc(lab)}</td>${ks.map(k2=>{const v=S.variants[k2].stats[f];return `<td class="n">${esc(nf(v,f.endsWith('pct')?1:0))}</td>`;}).join('')}</tr>`).join('')+'</tbody>';
@@ -585,7 +609,7 @@ function start(d,S){
     $('bars').innerHTML=TX[L].sl.map((nm,i)=>`<div class="bar"><span>${esc(nm)}</span><div class="t"><span style="width:${st.classes[i]/mx*100}%;background:${SLC[i]}"></span></div><span class="v">${nf(st.classes[i])} ${L==='he'?'מ"ר':'m²'} · ${pc(nf(st.classes[i]/tot*100))}</span></div>`).join('');
     const zc=TX[L].z_cols,m2=L==='he'?'מ"ר':'m²',mm=L==='he'?'מ\'':'m';
     $('zones').innerHTML=`<thead><tr><th>${esc(zc[0])}</th><th class="n">${esc(zc[1])}</th><th class="n">${esc(zc[2])}</th><th class="n">${esc(zc[3])}</th></tr></thead><tbody>`+
-      [['#c4b470',tx('z_open'),3975,12,'297–314'],['#56692f',tx('z_wood'),27822,25,'271–314'],['#a79c88',tx('z_road'),1711,28,'270–295']].map(r=>`<tr><td><span class="sw" style="background:${r[0]}"></span>${esc(r[1])}</td><td class="n">${nf(r[2])} ${m2}</td><td class="n">${pc(r[3])}</td><td class="n">${r[4]} ${mm}</td></tr>`).join('')+'</tbody>';
+      [['#767f4e',tx('z_open'),3975,12,'297–314'],['#604a3a',tx('z_wood'),27822,25,'271–314'],['#beb094',tx('z_road'),1711,28,'270–295']].map(r=>`<tr><td><span class="sw" style="background:${r[0]}"></span>${esc(r[1])}</td><td class="n">${nf(r[2])} ${m2}</td><td class="n">${pc(r[3])}</td><td class="n">${r[4]} ${mm}</td></tr>`).join('')+'</tbody>';
     $('meth').innerHTML=TX[L].meth.map(x=>`<li>${x}</li>`).join('');}
   hooks.push(()=>{figures();tables();legend();});
   // ---------- loop ----------
