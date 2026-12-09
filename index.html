@@ -197,7 +197,7 @@ variant:'Nombre d\'hébergements',varcap:'Les trois variantes utilisent la même
 v_all:'Vue d\'ensemble',v_top:'Vue du dessus',v_plat:'Le plateau d\'accueil',v_deck:'Un hébergement de près',v_low:'Depuis le bas',
 read0:'Survolez ou touchez un hébergement ou le terrain. Glissez pour tourner, pincez ou molette pour zoomer.',
 l_forest:'Forêt',l_rocks:'Rochers',l_proj:'Projet',l_paths:'Sentiers',l_water:'Ruisseau',l_flowers:'Fleurs',l_lines:'Courbes (1 m)',l_tags:'Étiquettes',
-m_occ:'Naturel',m_slope:'Pentes',m_alt:'Altitude',relief:'Relief ',exnote:'La forêt et le projet sont masqués quand le relief est accentué.',
+m_occ:'Naturel',m_slope:'Pentes',m_alt:'Altitude',relief:'Relief ',exnote:'Au-delà de ×1, seules les hauteurs du terrain sont exagérées : les arbres et les hébergements gardent leur vraie taille.',
 load:'Chargement de la maquette…',kb:'Ko',fail:'La maquette n\'a pas pu être chargée',
 f_units:'{n} hébergements',f_units_c:'{beds} couchages, {m2} m² habitables',
 f_foot:'{p}\u202f%',f_foot_c:'de la parcelle couverte par les hébergements et leurs terrasses ({m} m²)',
@@ -244,7 +244,7 @@ variant:'מספר יחידות אירוח',varcap:'שלוש החלופות מש�
 v_all:'מבט כללי',v_top:'מבט על',v_plat:'רחבת הקבלה',v_deck:'יחידה מקרוב',v_low:'מלמטה',
 read0:'העבירו את העכבר או געו ביחידה או בשטח. גררו כדי לסובב, צבטו או גללו כדי להתקרב.',
 l_forest:'חורשה',l_rocks:'סלעים',l_proj:'פרויקט',l_paths:'שבילים',l_water:'פלג מים',l_flowers:'פרחים',l_lines:'קווי גובה (1 מ\')',l_tags:'תוויות',
-m_occ:'טבעי',m_slope:'שיפועים',m_alt:'גובה',relief:'הגבהה ',exnote:'החורשה והפרויקט מוסתרים כשההגבהה מוגדלת.',
+m_occ:'טבעי',m_slope:'שיפועים',m_alt:'גובה',relief:'הגבהה ',exnote:'מעל ×1 רק גובה הקרקע מוגדל: העצים והיחידות שומרים על גודלם האמיתי.',
 load:'טוען את המודל…',kb:'KB',fail:'לא ניתן היה לטעון את המודל',
 f_units:'{n} יחידות אירוח',f_units_c:'{beds} מקומות לינה, {m2} מ"ר בנוי',
 f_foot:'{p}%',f_foot_c:'מהחלקה מכוסים ביחידות ובמרפסות ({m} מ"ר)',
@@ -323,7 +323,7 @@ function start(d,S){
   const hg=S.hgrid,HG=new Int16Array(dec(hg.b64));
   const gh=(x,z)=>{const fx=Math.max(0,Math.min(hg.nx-1.001,x-hg.x0)),fz=Math.max(0,Math.min(hg.nz-1.001,z-hg.z0));const i=Math.floor(fz),j=Math.floor(fx),a=fx-j,b=fz-i;
     const v=(r,c)=>HG[r*hg.nx+c]/100+250;return (v(i,j)*(1-a)+v(i,j+1)*a)*(1-b)+(v(i+1,j)*(1-a)+v(i+1,j+1)*a)*b;};
-  const Y=a=>a-zmin;
+  let K=1;const Y=a=>(a-zmin)*K,Y1=a=>a-zmin;
   const fig=$('fig'),tags=$('tags');
   const small=Math.min(innerWidth,innerHeight)<700;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
@@ -397,7 +397,7 @@ function start(d,S){
   const rockGeo=jitter(new THREE.DodecahedronGeometry(1,0),.35);
   const rocks=inst(rockGeo,std(0xffffff,{flatShading:true,roughness:1}),S.rocks.length);
   const ridge=inst(jitter(new THREE.BoxGeometry(1,1,1,2,2,2),.22),std(0xffffff,{flatShading:true,roughness:1}),S.ridge.length);
-  S.ridge.forEach((r,i)=>setI(ridge,i,r[0],Y(r[1])+r[4]/2-.45,r[2],r[3],r[4],r[5],-r[6],tint(0xc4bdae,.1)));
+  const rgc=S.ridge.map(()=>tint(0xc4bdae,.1));const placeRidge=()=>{S.ridge.forEach((r,i)=>setI(ridge,i,r[0],Y(r[1])+r[4]/2-.45,r[2],r[3],r[4],r[5],-r[6],rgc[i]));ridge.instanceMatrix.needsUpdate=true;if(ridge.instanceColor)ridge.instanceColor.needsUpdate=true;};placeRidge();
   G_forest.add(crowns,trunks,bushes);G_rocks.add(rocks,ridge);
   const tcol=S.trees.map(t=>tint(SPC[t[5]],.07)),bcol=S.bushes.map(b=>tint(BC[Math.floor(rnd()*4)],.08)),rcol=S.rocks.map(()=>tint(0xbab3a3,.12));
   function placeVeg(vi){let n=0;
@@ -415,7 +415,9 @@ function start(d,S){
     water:lin(new THREE.MeshStandardMaterial({color:0x2f86b8,roughness:.15,metalness:.1,transparent:true,opacity:.86})),gravel:std(0xd3c9b4,{roughness:1}),
     line:new THREE.MeshBasicMaterial({color:0xffffff}),fish:lin(new THREE.MeshBasicMaterial({color:0xff7a1a})),goat:std(0xe9e4d8),goat2:std(0x7a5a3c),hen:std(0xf4efe6),hen2:std(0xa0522d),fence:std(0x7d6448)};
   const box=(w,h,dd,m,x=0,y=0,z=0,par)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;if(par)par.add(o);return o;};
-  const A=S.amen;
+  const A=S.amen;const G_fix=new THREE.Group();G_proj.add(G_fix);
+  function buildFixed(){const G_proj=G_fix;seed=11;
+  while(G_fix.children.length){const o=G_fix.children.pop();o.traverse(n=>{if(n.geometry)n.geometry.dispose();});}
   // pavilion (local +x along contours, +z down the slope)
   const pv=new THREE.Group();pv.position.set(A.pavilion.x,Y(A.pavilion.y),A.pavilion.z);pv.rotation.y=-A.pavilion.ang;G_proj.add(pv);
   box(22.5,A.pavilion.y-A.pavilion.ymin+.6,7.8,MAT.dark,-.5,-(A.pavilion.y-A.pavilion.ymin+.6)/2,0,pv);box(24.2,.35,9.6,MAT.wood2,0,-.17,0,pv);
@@ -449,6 +451,8 @@ function start(d,S){
    for(let i=0;i<12;i++){const [x,z]=loc((rnd()-.6)*(fa.L-4),(rnd()-.5)*(fa.W-4));const h=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),rnd()<.5?MAT.hen:MAT.hen2);h.scale.set(1.2,1,.9);h.position.set(x,Y(gh(x,z))+.25,z);h.castShadow=true;fm.add(h);}}
   // olive trees on the plateau
   S.olives.forEach(o=>{const t=box(.35,1.6,.35,MAT.wood2,o[0],Y(o[1])+.8,o[2],G_proj);const c=new THREE.Mesh(jitter(new THREE.IcosahedronGeometry(2.2,1),.3),std(0x8f9d74,{flatShading:true}));c.scale.set(1,.7,1);c.position.set(o[0],Y(o[1])+2.6,o[2]);c.castShadow=true;G_proj.add(c);});
+  }
+  buildFixed();
   // ---------- variant objects ----------
   const G_var=new THREE.Group(),G_path=new THREE.Group(),G_water=new THREE.Group(),G_fl=new THREE.Group();G_proj.add(G_var);W.add(G_path,G_water,G_fl);
   const capGeoC={};
@@ -485,7 +489,7 @@ function start(d,S){
       else{capsule(grpU,M.L,M.W,M.Hh,0,0,0,0);deck(grpU,M.L/2,M.W);}
       u.stilts.forEach(s=>st.push([s[0],s[1],s[2],u.floor-.15]));
       grpU.traverse(n=>{n.userData.unit=u;});unitObjs.push(grpU);});
-    stilts=inst(stiltGeo,MAT.steel,st.length);st.forEach((s,i)=>setI(stilts,i,s[0],Y(s[1])-.3,s[2],1,s[3]-s[1]+.3,1));stilts.count=st.length;G_var.add(stilts);
+    stilts=inst(stiltGeo,MAT.steel,st.length);st.forEach((s,i)=>setI(stilts,i,s[0],Y(s[1])-.3,s[2],1,Y(s[3])-Y(s[1])+.3,1));stilts.count=st.length;G_var.add(stilts);
     // parking with cars
     const pk=V.parking,pg=new THREE.PlaneGeometry(pk.L,pk.W,Math.ceil(pk.L),Math.ceil(pk.W));pg.rotateX(-Math.PI/2);
     {const a=pg.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i)+pk.x,z=a.getZ(i)+pk.z;a.setXYZ(i,x,Y(gh(x,z))+.12,z);}pg.computeVertexNormals();}
@@ -512,16 +516,16 @@ function start(d,S){
   tag(()=>esc(tx('t_hi',{a:nf(st.hi.alt)})),'p',st.hi.x,st.hi.y+base-zmin+3,st.hi.z,null);
   tag(()=>esc(tx('t_lo',{a:nf(st.lo.alt)})),'p',st.lo.x,st.lo.y+base-zmin+3,st.lo.z,null);
   const rm=d.red[Math.floor(d.red.length/2)];tag(()=>esc(tx('t_431')),'r',rm[0]+6,rm[2]+base-zmin+6,rm[1],null);
-  tag(()=>esc(tx('t_pav')),'p',A.pavilion.x,Y(A.pavilion.y)+8,A.pavilion.z,G_proj);
-  tag(()=>esc(tx('t_basin')),'p',A.basin.x,Y(A.basin.y)+4,A.basin.z,G_proj);
-  tag(()=>esc(tx('t_farm')),'p',A.farm.x,Y(A.farm.y)+5,A.farm.z,G_proj);
-  tag(()=>esc(tx('t_access')),'p',A.access[0],Y(A.access[1])+4,A.access[2],G_proj);
-  const rl=S.ridge_line[Math.floor(S.ridge_line.length*.35)];tag(()=>esc(tx('t_ridge')),'p',rl[0],Y(gh(rl[0],rl[1]))+5,rl[1],G_rocks);
+  tag(()=>esc(tx('t_pav')),'p',A.pavilion.x,Y1(A.pavilion.y)+8,A.pavilion.z,G_proj);
+  tag(()=>esc(tx('t_basin')),'p',A.basin.x,Y1(A.basin.y)+4,A.basin.z,G_proj);
+  tag(()=>esc(tx('t_farm')),'p',A.farm.x,Y1(A.farm.y)+5,A.farm.z,G_proj);
+  tag(()=>esc(tx('t_access')),'p',A.access[0],Y1(A.access[1])+4,A.access[2],G_proj);
+  const rl=S.ridge_line[Math.floor(S.ridge_line.length*.35)];tag(()=>esc(tx('t_ridge')),'p',rl[0],Y1(gh(rl[0],rl[1]))+5,rl[1],G_rocks);
   let dynTags=[];
   function tagsVariant(){dynTags.forEach(t=>{t.e.remove();T3.splice(T3.indexOf(t),1);});dynTags=[];const V=vstate.V;
-    V.units.forEach(u=>{const M=S.models[u.model];dynTags.push(tag(()=>String(u.id),'u',u.x,Y(u.floor)+M.Hh+2.2,u.z,G_proj));});
-    const pk=V.parking;dynTags.push(tag(()=>esc(tx('t_park',{n:pk.bays.length})),'p',pk.x,Y(pk.y)+4,pk.z,G_proj));
-    const e=vstate.low;dynTags.push(tag(()=>esc(tx('t_low')),'w',e[0],Y(gh(e[0],e[2]))+4,e[2],G_water));}
+    V.units.forEach(u=>{const M=S.models[u.model];dynTags.push(tag(()=>String(u.id),'u',u.x,Y1(u.floor)+M.Hh+2.2,u.z,G_proj));});
+    const pk=V.parking;dynTags.push(tag(()=>esc(tx('t_park',{n:pk.bays.length})),'p',pk.x,Y1(pk.y)+4,pk.z,G_proj));
+    const e=vstate.low;dynTags.push(tag(()=>esc(tx('t_low')),'w',e[0],Y1(gh(e[0],e[2]))+4,e[2],G_water));}
   hooks.push(()=>T3.forEach(t=>{t.e.innerHTML=t.fn();t.stale=true;}));
   // ---------- camera ----------
   const ctl=new THREE.OrbitControls(cam,renderer.domElement);
@@ -550,12 +554,13 @@ function start(d,S){
   for(const [id,gp] of Object.entries(LAY))$(id).onchange=e=>{gp.visible=e.target.checked;};
   $('l-lines').onchange=e=>{lines.visible=e.target.checked;};
   $('l-tags').onchange=e=>{tags.style.display=e.target.checked?'':'none';};
-  $('exag').oninput=e=>{k=+e.target.value;grp.scale.y=k;W.visible=k===1;$('exv').textContent=nf(k,1);const dy=cy*k-ctl.target.y;ctl.target.y+=dy;cam.position.y+=dy;};
+  let rbT=0;const rebuild=()=>{K=k;placeRidge();buildFixed();buildVariant(cur);};
+  $('exag').oninput=e=>{k=+e.target.value;grp.scale.y=k;$('exv').textContent=nf(k,1);const dy=cy*k-ctl.target.y;ctl.target.y+=dy;cam.position.y+=dy;clearTimeout(rbT);rbT=setTimeout(rebuild,180);};
   // ---------- readout ----------
   const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let pend=null;
   const read0=()=>{$('read').textContent=tx('read0');};hooks.push(read0);read0();
   function probe(ev){const r=renderer.domElement.getBoundingClientRect();mp.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);
-    const hu=W.visible&&G_proj.visible?ray.intersectObjects(unitObjs,true)[0]:null,ht=ray.intersectObject(terr)[0];
+    const hu=G_proj.visible?ray.intersectObjects(unitObjs,true)[0]:null,ht=ray.intersectObject(terr)[0];
     if(hu&&(!ht||hu.distance<=ht.distance+.5)){const u=hu.object.userData.unit,M=S.models[u.model];
       $('read').innerHTML=tx('r_unit',{id:u.id,name:esc(TX[L]['m'+u.model]),m2:M.m2,beds:M.beds,st:nf(u.stilt,1),g:nf(u.ground)});return;}
     if(!ht)return;const f=ht.face,lp=grp.worldToLocal(ht.point.clone()),alt=lp.y+zmin;
@@ -594,9 +599,9 @@ function start(d,S){
     const ang=Math.atan2((vb.x-va.x)*Wd,(vb.y-va.y)*Hd);needle.setAttribute('transform',`rotate(${ang*180/Math.PI})`);nlab.setAttribute('transform',`translate(${Math.sin(ang)*16} ${-Math.cos(ang)*16})`);
     const placed=[],camD=cam.position.distanceTo(ctl.target);
     const PRI={u:0,r:1,w:1,p:2,c:4};if(tags.style.display!=='none')for(const t of [...T3].sort((x,y)=>PRI[x.e.classList[1]]-PRI[y.e.classList[1]])){
-      const hide=(t.lines&&!lines.visible)||(t.layer&&(!t.layer.visible||!W.visible))||(!t.layer&&!t.lines&&false);
+      const hide=(t.lines&&!lines.visible)||(t.layer&&!t.layer.visible)||(!t.layer&&!t.lines&&false);
       if(hide){t.e.style.display='none';continue;}
-      const p=t.v.clone();if(!t.layer)p.y*=k;if(p.distanceTo(cam.position)>camD*4+60){t.e.style.display='none';continue;}p.project(cam);
+      const p=t.v.clone();p.y*=k;if(p.distanceTo(cam.position)>camD*4+60){t.e.style.display='none';continue;}p.project(cam);
       if(p.z>1||Math.abs(p.x)>1.05||Math.abs(p.y)>1.05){t.e.style.display='none';continue;}
       const sx=(p.x+1)/2*Wd,sy=(1-p.y)/2*Hd;t.e.style.display='';
       if(!t.w||t.stale){t.w=t.e.offsetWidth;t.h=t.e.offsetHeight;t.stale=false;}
@@ -605,7 +610,7 @@ function start(d,S){
       placed.push(r);t.e.style.left=sx+'px';t.e.style.top=sy+'px';}
     requestAnimationFrame(frame);}
   paint('occ');buildVariant('10');view('all',true);requestAnimationFrame(frame);
-  window.__T={view:v=>view(v,true),variant:k2=>{$('v'+k2).checked=true;buildVariant(k2);},paint,cam:(p,t)=>{anim=null;cam.position.set(...p);ctl.target.set(...t);ctl.update();},ready:true};
+  window.__T={setK:v=>{const el=$('exag');el.value=v;el.oninput({target:el});},view:v=>view(v,true),variant:k2=>{$('v'+k2).checked=true;buildVariant(k2);},paint,cam:(p,t)=>{anim=null;cam.position.set(...p);ctl.target.set(...t);ctl.update();},ready:true};
 }
 const acc={};
 Promise.all([getJSON('terrain.json',acc),getJSON('site.json',acc)]).then(([d,s])=>start(d,s)).catch(e=>{const l=$('load');if(l)l.textContent=tx('fail')+' ('+e.message+').';console.error(e);});
