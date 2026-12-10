@@ -417,7 +417,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hooks=[];
 // gallery: [file, caption key]
-const GAL=[['r01_aerien','g1'],['r02_vadi','g2'],['r03_pavillon','g3'],['r04_pente','g4'],['r12_empile','g12'],['r05_dalle_piliers','g5'],['r06_duplex','g6'],['r07_terrasse','g7'],['r08_soir','g8'],['r09_interieur','g9'],['r10_ferme','g10'],['r11_sentier','g11']];
+const GAL=[['r01_aerien','g1'],['r02_vadi','g2'],['r03_pavillon','g3'],['r04_pente','g4'],['r12_empile','g12'],['r05_dalle_piliers','g5'],['r08_soir','g8'],['r09_interieur','g9'],['r10_ferme','g10'],['r11_sentier','g11']];
 // ---------- image viewer (lightbox) ----------
 const lb=$('lb'),lbImg=$('lb-img');let lbI=0,lbFrom=null,lbSwiped=false;
 function lbShow(i){lbI=(i+GAL.length)%GAL.length;const [n,key]=GAL[lbI],cap=TX[L][key];lbImg.src='media/visuels/'+n+'.jpg';lbImg.alt=cap;$('lb-cap').textContent=cap;
