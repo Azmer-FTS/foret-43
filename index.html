@@ -27,6 +27,7 @@ html:lang(he) h1,html:lang(he) h2,html:lang(he) .num{font-family:Heebo,sans-seri
 h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
 h2{font-size:28px;line-height:1.1;margin:0 0 12px;text-wrap:balance}
 .bar0{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.bar0r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.memb{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--g,#4b5a26);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}.memb:hover{filter:brightness(1.1)}.memb:focus-visible{outline:3px solid #c9d39a;outline-offset:2px}
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
 .lede{margin:0;max-width:64ch;color:var(--mute)}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -138,7 +139,7 @@ html[dir=rtl] .lb-prev svg,html[dir=rtl] .lb-next svg{transform:scaleX(-1)}
 </head>
 <body>
 <header class="band"><div class="wrap">
- <div class="bar0"><span data-i="kicker"></span><button class="lang" id="lang" type="button"></button></div>
+ <div class="bar0"><span data-i="kicker"></span><span class="bar0r"><a class="memb" href="https://azmer-fts.github.io/foret-43/membres/" target="_top" data-i="memb"></a><button class="lang" id="lang" type="button"></button></span></div>
  <div class="top">
   <div><h1 data-i="title"></h1><p class="lede" data-i="lede"></p></div>
   <div class="figs" id="figs"></div>
@@ -296,7 +297,7 @@ html[dir=rtl] .lb-prev svg,html[dir=rtl] .lb-next svg{transform:scaleX(-1)}
 {
 // ---------- text, French and Hebrew ----------
 const TX={
-fr:{kicker:'Bloc 18664, parcelle 43/2 · Mateh Asher · proposition de projet',lang:'עברית',
+fr:{kicker:'Bloc 18664, parcelle 43/2 · Mateh Asher · proposition de projet',lang:'עברית',memb:'🔒 Espace participants',
 title:'Des hébergements légers dans la forêt, sans la déboiser',
 lede:'Le terrain est classé agricole, mais c\'est une forêt en forte pente, coupée par une barre rocheuse : on ne peut pas y cultiver. Nous proposons un tourisme à petite échelle. L\'accueil, le parking et une petite ferme occupent la clairière du haut. Dans la forêt, huit emplacements reçoivent des hébergements touristiques légers, posés en partie sur pilotis entre les arbres : 8 en phase 1, puis 16 en phase 2, deux capsules empilées et décalées par emplacement, sans prendre de nouveau terrain. Des sentiers les relient et un ruisseau descend la pente en lacets.',
 variant:'Phase du projet',ph1:'Phase 1 · 8 hébergements',ph2:'Phase 2 · 16 hébergements',ph_s:['Phase 1','Phase 2'],ph_n:['1','2'],
@@ -352,7 +353,7 @@ fs_open:'Plein écran',fs_close:'Quitter le plein écran',panel_open:'Commandes'
 lb_prev:'Image précédente',lb_next:'Image suivante',lb_close:'Fermer',lb_n:'{i} / {n}',lb_label:'Visionneuse d’images',
 qx_t:'Deux capsules empilées et décalées, vue de côté',qx_up:'Capsule du haut (E07)',qx_low:'Capsule du bas (V09)',qx_terr:'Terrasse',qx_cov:'Préau couvert',qx_slab:'Dalle creusée',qx_pil:'Piliers',qx_br:'Passerelle',qx_deck:'Terrasse du bas',
 qx_cap:'Schéma, vue de côté, sur une pente de 28 %. La capsule du haut est posée sur le toit de celle du bas, reculée d’un tiers de sa longueur vers la pente : devant, la terrasse sur le toit ; derrière, le préau couvert sous la partie qui dépasse, portée par de fins piliers ; à l’avant, une petite terrasse en bois sur pieds pour l’unité du bas ; une passerelle relie la pente à la porte arrière de l’unité du haut.'},
-he:{kicker:'גוש 18664, חלקה 43/2 · מטה אשר · הצעת פרויקט',lang:'Français',
+he:{kicker:'גוש 18664, חלקה 43/2 · מטה אשר · הצעת פרויקט',lang:'Français',memb:'🔒 אזור השותפים',
 title:'יחידות אירוח קלות בתוך החורשה, בלי לכרות אותה',
 lede:'הקרקע מוגדרת חקלאית, אבל בפועל זו חורשה בשיפוע חזק שחוצה אותה רצועת סלע: אי אפשר לעבד אותה. אנו מציעים תיירות בקנה מידה קטן. הקבלה, החניה וחווה קטנה ממוקמות בשטח הפתוח בחלק העליון. בתוך החורשה, שמונה אתרים מקבלים יחידות אירוח תיירותיות קלות, חלקן על עמודים בין העצים: 8 יחידות בשלב א\', ו-16 בשלב ב\', שתי קפסולות זו על זו בהיסט בכל אתר, בלי לתפוס קרקע נוספת. שבילים מחברים ביניהן, ופלג מים יורד במדרון בפיתולים.',
 variant:'שלב הפרויקט',ph1:'שלב א\' · 8 יחידות אירוח',ph2:'שלב ב\' · 16 יחידות אירוח',ph_s:['שלב א\'','שלב ב\''],ph_n:['א\'','ב\''],
