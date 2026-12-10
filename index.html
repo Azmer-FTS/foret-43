@@ -87,6 +87,13 @@ th.on{color:var(--ink)}
 .note li{margin-bottom:8px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
 .foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.gal{padding-bottom:8px}
+.vid{margin:18px 0 14px}.vid video{width:100%;aspect-ratio:16/9;display:block;background:#111;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.grid a{display:block;color:inherit;text-decoration:none}.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px;background:var(--panel)}
+.grid span{display:block;font-size:14px;color:var(--mute);padding:5px 2px 4px;line-height:1.35}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}.docs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:600}
+.docs a:hover{background:var(--ink);color:var(--bg)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{height:min(72svh,560px)}.views button{min-height:36px;padding:0 9px;font-size:13px}.ex input{width:110px}.read{font-size:13px}.tag.m5{visibility:hidden}.tag.c{display:none}}
 </style>
@@ -99,6 +106,14 @@ th.on{color:var(--ink)}
   <div class="figs" id="figs"></div>
  </div>
 </div></header>
+
+<section class="band gal"><div class="wrap">
+ <h2 data-i="gal_h"></h2><p class="lede" data-i="gal_lede"></p>
+ <div class="vid"><video id="vid" controls playsinline muted preload="metadata" poster="media/visuels/r01_aerien_s.jpg"></video><p class="cap" data-i="vid_cap"></p></div>
+ <div class="grid" id="grid"></div>
+ <div class="docs"><a id="pdf-fr" href="dossier/Dossier-Foret-43-2-FR.pdf" target="_blank" rel="noopener">Dossier PDF · Français</a><a id="pdf-he" href="dossier/Dossier-Foret-43-2-HE.pdf" target="_blank" rel="noopener" lang="he" dir="rtl">תיק PDF · עברית</a></div>
+ <p class="cap" data-i="gal_note"></p>
+</div></section>
 
 <section class="band stage"><div class="wrap">
  <div class="pick">
@@ -199,7 +214,7 @@ lede:'Le terrain est classé agricole, mais c\'est une forêt en forte pente, co
 variant:'Nombre d\'hébergements',varcap:'Les trois variantes utilisent la même forêt, le même accueil et le même ruisseau.',
 v_all:'Vue d\'ensemble',v_top:'Vue du dessus',v_plat:'Le plateau d\'accueil',v_deck:'Un hébergement de près',v_low:'Depuis le bas',v_wadi:'Le vadi',
 read0:'Survolez ou touchez un hébergement ou le terrain. Glissez pour tourner, pincez ou molette pour zoomer.',
-l_ctx:'Paysage autour',t_wadi:'Fond du vadi',l_forest:'Forêt',l_rocks:'Rochers',l_proj:'Projet',l_paths:'Sentiers',l_water:'Ruisseau',l_flowers:'Fleurs',l_lines:'Courbes (1 m)',l_tags:'Étiquettes',
+l_ctx:'Paysage autour',gal_h:'Le concept en images',gal_lede:"Des visualisations réalistes du projet, réalisées à partir de la maquette 3D du terrain mesuré et de photos du site. Ce sont des images de concept, pas des photos d'un projet construit.",vid_cap:'Courte vidéo du concept (23 s, sans son).',gal_note:'Images et vidéo générées par IA (FLORA) à partir de la maquette ; les arbres du site font 4 à 5 m. Cliquez sur une image pour l’agrandir.',g1:'Vue d’ensemble : la parcelle sur son versant, le plateau en haut',g2:'Le site vu depuis le versant opposé du vadi',g3:'Le pavillon d’accueil au fond du plateau, et le bassin',g4:'Les hébergements entre les chênes, vus du bas',g5:'Arrière sur dalle creusée, avant sur piliers',g6:'Un hébergement en duplex',g7:'La terrasse, face au vadi',g8:'Le soir : un éclairage bas et chaud',g9:'L’intérieur, tourné vers la forêt',g10:'La petite ferme : quelques chèvres et poules',g11:'Un sentier le long du ruisseau',t_wadi:'Fond du vadi',l_forest:'Forêt',l_rocks:'Rochers',l_proj:'Projet',l_paths:'Sentiers',l_water:'Ruisseau',l_flowers:'Fleurs',l_lines:'Courbes (1 m)',l_tags:'Étiquettes',
 m_occ:'Naturel',m_slope:'Pentes',m_alt:'Altitude',relief:'Relief ',exnote:'Au-delà de ×1, seules les hauteurs du terrain sont exagérées : les arbres et les hébergements gardent leur vraie taille.',
 load:'Chargement de la maquette…',kb:'Ko',fail:'La maquette n\'a pas pu être chargée',
 f_units:'{n} hébergements',f_units_c:'{beds} couchages, {m2} m² habitables',
@@ -247,7 +262,7 @@ lede:'הקרקע מוגדרת חקלאית, אבל בפועל זו חורשה ב
 variant:'מספר יחידות אירוח',varcap:'שלוש החלופות משתמשות באותה חורשה, באותה קבלה ובאותו פלג מים.',
 v_all:'מבט כללי',v_top:'מבט על',v_plat:'רחבת הקבלה',v_deck:'יחידה מקרוב',v_low:'מלמטה',v_wadi:'הוואדי',
 read0:'העבירו את העכבר או געו ביחידה או בשטח. גררו כדי לסובב, צבטו או גללו כדי להתקרב.',
-l_ctx:'הנוף מסביב',t_wadi:'ערוץ הוואדי',l_forest:'חורשה',l_rocks:'סלעים',l_proj:'פרויקט',l_paths:'שבילים',l_water:'פלג מים',l_flowers:'פרחים',l_lines:'קווי גובה (1 מ\')',l_tags:'תוויות',
+l_ctx:'הנוף מסביב',gal_h:'הרעיון בתמונות',gal_lede:'הדמיות מציאותיות של הפרויקט, שנעשו על בסיס המודל התלת-ממדי של השטח שנמדד ותמונות מהאתר. אלה תמונות רעיון, לא צילומים של פרויקט שנבנה.',vid_cap:'סרטון קצר של הרעיון (23 שניות, ללא קול).',gal_note:'התמונות והסרטון נוצרו בבינה מלאכותית (FLORA) על בסיס המודל; העצים באתר בגובה 4 עד 5 מ\'. לחצו על תמונה כדי להגדיל.',g1:'מבט כללי: החלקה במדרון, הרחבה למעלה',g2:'האתר מהמדרון שממול',g3:'ביתן הקבלה בקצה הרחבה, והבריכה',g4:'יחידות האירוח בין האלונים, מבט מלמטה',g5:'החלק האחורי על משטח חפור, הקדמי על עמודים',g6:'יחידה דו-מפלסית',g7:'המרפסת, מול הוואדי',g8:'בערב: תאורה נמוכה וחמה',g9:'הפנים, פתוח אל החורש',g10:'החווה הקטנה: כמה עזים ותרנגולות',g11:'שביל לאורך הפלג',t_wadi:'ערוץ הוואדי',l_forest:'חורשה',l_rocks:'סלעים',l_proj:'פרויקט',l_paths:'שבילים',l_water:'פלג מים',l_flowers:'פרחים',l_lines:'קווי גובה (1 מ\')',l_tags:'תוויות',
 m_occ:'טבעי',m_slope:'שיפועים',m_alt:'גובה',relief:'הגבהה ',exnote:'מעל ×1 רק גובה הקרקע מוגדל: העצים והיחידות שומרים על גודלם האמיתי.',
 load:'טוען את המודל…',kb:'KB',fail:'לא ניתן היה לטעון את המודל',
 f_units:'{n} יחידות אירוח',f_units_c:'{beds} מקומות לינה, {m2} מ"ר בנוי',
@@ -297,6 +312,10 @@ const pc=v=>L==='he'?v+'%':v+'\u202f%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hooks=[];
+const GAL=['r01_aerien','r02_vadi','r03_pavillon','r04_pente','r05_dalle_piliers','r06_duplex','r07_terrasse','r08_soir','r09_interieur','r10_ferme','r11_sentier'];
+hooks.push(()=>{const g=$('grid');g.textContent='';GAL.forEach((n,i)=>{const a=document.createElement('a');a.href='media/visuels/'+n+'.jpg';a.target='_blank';a.rel='noopener';
+  const im=document.createElement('img');im.src='media/visuels/'+n+'_s.jpg';im.loading='lazy';im.alt=TX[L]['g'+(i+1)];const sp=document.createElement('span');sp.textContent=TX[L]['g'+(i+1)];a.append(im,sp);g.append(a);});
+  const v=$('vid'),src='media/video/Foret-43-2-'+(L==='he'?'HE':'FR')+'.mp4';if(v.getAttribute('src')!==src){v.setAttribute('src',src);}});
 function setLang(l){L=l;const h=document.documentElement;h.lang=l;h.dir=l==='he'?'rtl':'ltr';
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=TX[l][e.dataset.i];});
   $('lang').textContent=TX[l].lang;document.title=l==='he'?'אירוח בחורשה 43/2':'Hébergements en forêt 43/2';
