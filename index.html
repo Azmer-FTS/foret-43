@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hébergements en forêt 43/2</title>
-<meta name="claude:search" content="Maquette 3D interactive d'un projet d'hébergement touristique léger dans une forêt en pente : capsules sur pilotis posées entre les arbres, pavillon d'accueil, parking, petite ferme, bassin et ruisseau en lacets, sentiers fleuris. On compare trois variantes (10, 15 ou 18 hébergements), on active les couches forêt, rochers et projet, on lit l'altitude et la pente. Page en français et en hébreu, style maquette d'architecte.">
+<meta name="claude:search" content="Maquette 3D interactive d'un projet d'hébergement touristique léger dans une forêt en pente : capsules sur pilotis posées entre les arbres, pavillon d'accueil, parking, petite ferme, bassin et ruisseau en lacets, sentiers fleuris. On compare deux phases (8 hébergements, puis 16 sur les mêmes 8 emplacements, deux capsules empilées et décalées : terrasse devant, préau derrière), on active les couches forêt, rochers et projet, on lit l'altitude et la pente. Page en français et en hébreu, style maquette d'architecte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Heebo:wght@400;500;700&display=swap">
 <style>
@@ -87,6 +87,7 @@ th.on{color:var(--ink)}
 .note li{margin-bottom:8px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
 .foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.why h3{font-size:19px;margin:26px 0 10px}.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:18px 0 6px}.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}.kpis b{display:block;font-size:26px;line-height:1.1;color:var(--olive)}.kpis span{font-size:14px;color:var(--mute)}.whyl{margin:0;padding-inline-start:22px}.whyl li{margin:0 0 10px;line-height:1.5}.ask{margin:22px 0 4px;padding:14px 18px;border-inline-start:4px solid var(--olive);background:var(--panel);border-radius:4px}.ask p{margin:6px 0 0}
 .gal{padding-bottom:8px}
 .vid{margin:18px 0 14px}.vid video{width:100%;aspect-ratio:16/9;display:block;background:#111;border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
@@ -94,6 +95,43 @@ th.on{color:var(--ink)}
 .grid span{display:block;font-size:14px;color:var(--mute);padding:5px 2px 4px;line-height:1.35}
 .docs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}.docs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:600}
 .docs a:hover{background:var(--ink);color:var(--bg)}
+.docs a.alt{border-color:var(--line);font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tag.u.res{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);border:1.5px dashed currentColor;padding:2px 5px}
+.qx{margin:22px 0 0}.qx svg{width:100%;height:auto;display:block;color:var(--ink)}.qx figcaption{margin-top:6px}
+/* 3D full screen: the model fills the screen, the controls move into a side panel that can be hidden */
+.fsbar{position:absolute;top:74px;inset-inline-end:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+button.icon{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+button.icon svg{width:20px;height:20px;flex:none}
+button.icon[hidden]{display:none}
+.fspanel[hidden]{display:none}
+html.fs-lock,html.fs-lock body{overflow:hidden}
+.stage3d.is-fs{position:fixed;inset:0;z-index:60;max-width:none;margin:0;display:flex;background:var(--bg);height:100vh;height:100dvh}
+.stage3d.is-fs:fullscreen{position:static;width:100%;height:100%}
+.stage3d.is-fs .fig{flex:1 1 auto;height:100%;border:0}
+.stage3d.is-fs .fspanel{flex:0 0 min(360px,88vw);height:100%;overflow:auto;overscroll-behavior:contain;padding:14px 18px 24px;background:var(--bg);border-inline-start:1px solid var(--line);font-size:15px}
+.fsp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.fspanel h2{font-size:22px;margin:0}.fspanel h3{font-size:15px;margin:14px 0 8px;color:var(--mute);font-weight:600}
+.fspanel .views{position:static;max-width:none}
+.fspanel .pick,.fspanel .ctrl{flex-direction:column;align-items:stretch;gap:10px;padding:14px 0 0}
+.fspanel .layers{flex-direction:column}.fspanel .chk{min-height:40px}.fspanel .seg{flex-wrap:wrap}
+.fspanel .legend{padding-top:16px}
+@media(max-width:700px){.stage3d.is-fs .fspanel{position:absolute;inset-block:0;inset-inline-end:0;z-index:5;box-shadow:0 0 24px rgba(0,0,0,.35)}}
+@media(max-width:600px){#fslab,#panlab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fsbar{top:72px}}
+/* image viewer */
+.lb{padding:0;border:0;margin:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;background:transparent;color:#f1f1ec;overflow:hidden}
+.lb::backdrop{background:rgba(12,13,11,.93)}
+.lb figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 76px 14px}
+.lb-img{display:grid;place-items:center;min-height:0;touch-action:pan-y}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:4px;user-select:none;-webkit-user-drag:none}
+.lb figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px;font-size:15px;width:100%;max-width:1100px;margin:0 auto}
+.lb-n{white-space:nowrap;font-variant-numeric:tabular-nums;color:#b9bab0}
+.lb .lb-b{position:absolute;width:48px;height:48px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff}
+.lb .lb-b:hover{background:rgba(255,255,255,.24)}.lb .lb-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lb-b svg{width:24px;height:24px}
+.lb-prev{inset-inline-start:14px;top:50%;transform:translateY(-50%)}.lb-next{inset-inline-end:14px;top:50%;transform:translateY(-50%)}.lb-x{top:10px;inset-inline-end:14px}
+html[dir=rtl] .lb-prev svg,html[dir=rtl] .lb-next svg{transform:scaleX(-1)}
+@media(max-width:700px){.lb figure{padding:60px 10px 76px}.lb-prev,.lb-next{top:auto;bottom:12px;transform:none}}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{height:min(72svh,560px)}.views button{min-height:36px;padding:0 9px;font-size:13px}.ex input{width:110px}.read{font-size:13px}.tag.m5{visibility:hidden}.tag.c{display:none}}
 </style>
@@ -109,37 +147,63 @@ th.on{color:var(--ink)}
 
 <section class="band gal"><div class="wrap">
  <h2 data-i="gal_h"></h2><p class="lede" data-i="gal_lede"></p>
- <div class="vid"><video id="vid" controls playsinline muted preload="metadata" poster="media/visuels/r01_aerien_s.jpg"></video><p class="cap" data-i="vid_cap"></p></div>
+ <div class="vid"><video id="vid" controls playsinline preload="metadata" poster="media/visuels/r01_aerien_s.jpg"></video><p class="cap" data-i="vid_cap"></p></div>
  <div class="grid" id="grid"></div>
- <div class="docs"><a id="pdf-fr" href="dossier/Dossier-Foret-43-2-FR.pdf" target="_blank" rel="noopener">Dossier PDF · Français</a><a id="pdf-he" href="dossier/Dossier-Foret-43-2-HE.pdf" target="_blank" rel="noopener" lang="he" dir="rtl">תיק PDF · עברית</a></div>
+ <div class="docs"><a id="pdf" href="dossier/Dossier-Foret-43-2-FR.pdf" target="_blank" rel="noopener"></a><a id="vdl" class="alt" href="media/video/Foret-43-2-FR.mp4" download></a></div>
  <p class="cap" data-i="gal_note"></p>
 </div></section>
 
-<section class="band stage"><div class="wrap">
- <div class="pick">
+<section class="band why" id="why"><div class="wrap">
+ <h2 id="why-h"></h2><p class="lede" id="why-lead"></p>
+ <div class="kpis" id="why-kpi"></div>
+ <h3 id="why-sh"></h3><ol class="whyl" id="why-pts"></ol>
+ <div class="ask"><strong id="why-rt"></strong><p id="why-rp"></p></div>
+</div></section>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-cap">
+ <figure>
+  <div class="lb-img"><img id="lb-img" alt=""></div>
+  <figcaption><span id="lb-cap"></span><span class="lb-n" id="lb-n"></span></figcaption>
+ </figure>
+ <button class="lb-b lb-prev" id="lb-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+ <button class="lb-b lb-next" id="lb-next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+ <button class="lb-b lb-x" id="lb-x" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+</dialog>
+
+<section class="band stage"><div class="wrap stage3d" id="stage3d">
+ <div class="pick" id="pick">
   <b data-i="variant"></b>
   <div class="seg" role="radiogroup" id="vseg">
-   <input type="radio" name="var" id="v10" value="10" checked><label for="v10">10</label>
-   <input type="radio" name="var" id="v15" value="15"><label for="v15">15</label>
-   <input type="radio" name="var" id="v18" value="18"><label for="v18">18</label>
+   <input type="radio" name="var" id="v8" value="8" checked><label for="v8" data-i="ph1"></label>
+   <input type="radio" name="var" id="v16" value="16"><label for="v16" data-i="ph2"></label>
   </div>
   <span class="cap" data-i="varcap"></span>
  </div>
  <div class="fig" id="fig">
   <div class="load" id="load"></div>
   <div class="tags" id="tags"></div>
-  <div class="views" role="group">
+  <div class="views" role="group" id="views">
    <button id="w-all" type="button" data-i="v_all"></button>
    <button id="w-top" type="button" data-i="v_top"></button>
    <button id="w-plat" type="button" data-i="v_plat"></button>
+   <button id="w-pair" type="button" data-i="v_pair"></button>
    <button id="w-deck" type="button" data-i="v_deck"></button>
    <button id="w-low" type="button" data-i="v_low"></button>
    <button id="w-wadi" type="button" data-i="v_wadi"></button>
   </div>
+  <div class="fsbar">
+   <button id="panbtn" class="icon" type="button" aria-controls="fspanel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="panlab"></span></button>
+   <button id="fsbtn" class="icon" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsico" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="fslab"></span></button>
+  </div>
   <svg class="compass" viewBox="-27 -27 54 54"><g id="needle"><path d="M0 -19 L6 4 L0 0 L-6 4 Z" fill="#d7261e"/><path d="M0 19 L6 4 L0 0 L-6 4 Z" fill="currentColor" opacity=".35"/></g><text id="nlab" x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="currentColor">N</text></svg>
   <div class="read" id="read"></div>
  </div>
- <div class="ctrl">
+ <aside class="fspanel" id="fspanel" aria-labelledby="fsp-h" hidden>
+  <div class="fsp-top"><h2 id="fsp-h" data-i="panel_h" tabindex="-1"></h2><button id="fsp-x" class="icon" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span class="sr" data-i="panel_close"></span></button></div>
+  <h3 data-i="panel_views"></h3><div class="fsp-views" id="fsp-views"></div>
+  <div id="fsp-body"></div>
+ </aside>
+ <div class="ctrl" id="ctrl1">
   <div class="layers" id="layers">
    <label class="chk"><input type="checkbox" id="l-ctx" checked><span data-i="l_ctx"></span></label>
    <label class="chk"><input type="checkbox" id="l-forest" checked><span data-i="l_forest"></span></label>
@@ -152,7 +216,7 @@ th.on{color:var(--ink)}
    <label class="chk"><input type="checkbox" id="l-tags" checked><span data-i="l_tags"></span></label>
   </div>
  </div>
- <div class="ctrl">
+ <div class="ctrl" id="ctrl2">
   <div class="seg" role="radiogroup">
    <input type="radio" name="mode" id="m-occ" value="occ" checked><label for="m-occ" data-i="m_occ"></label>
    <input type="radio" name="mode" id="m-slope" value="slope"><label for="m-slope" data-i="m_slope"></label>
@@ -168,6 +232,30 @@ th.on{color:var(--ink)}
  <div>
   <h2 data-i="prog_h"></h2>
   <ul class="prog" id="prog"></ul>
+  <figure class="qx">
+   <svg viewBox="0 0 640 300" role="img" aria-labelledby="qx-t"><title id="qx-t" data-i="qx_t"></title>
+    <path d="M0 70 L165 116 L165 165 L250 165 L250 184 L400 184 L400 182 L640 249 L640 300 L0 300 Z" fill="#cdbfa5" opacity=".5"/>
+    <path d="M0 70 L165 116 M400 182 L640 249" fill="none" stroke="#7a6a52" stroke-width="2"/>
+    <path d="M165 116 L250 140 L400 182" fill="none" stroke="#7a6a52" stroke-width="1" stroke-dasharray="4 4"/>
+    <g fill="#b9b5ad"><rect x="246" y="176" width="154" height="8"/><rect x="165" y="165" width="85" height="7"/></g>
+    <g fill="#cfc7b5"><rect x="158" y="114" width="9" height="58"/></g>
+    <g fill="#5d6152"><rect x="428" y="179" width="4" height="12"/><rect x="468" y="179" width="4" height="23"/><rect x="543" y="179" width="4" height="44"/></g>
+    <rect x="196" y="152" width="38" height="13" fill="#8a6545"/>
+    <g fill="#5d6152"><rect x="179" y="105" width="4" height="60"/></g>
+    <g fill="#e6e6e1" stroke="#5d6152" stroke-width="1.5"><rect x="250" y="108" width="250" height="68" rx="18"/><rect x="173" y="43" width="230" height="62" rx="17"/></g>
+    <g fill="#34444e"><rect x="491" y="116" width="7" height="52" rx="2"/><rect x="394" y="50" width="7" height="48" rx="2"/><rect x="176" y="58" width="5" height="40" rx="2"/></g>
+    <g fill="#8a6545"><rect x="500" y="174" width="60" height="5"/><rect x="405" y="103" width="92" height="5"/><rect x="122" y="104" width="51" height="5"/></g>
+    <path d="M560 156 V174 M405 87 H497 V103 M122 88 H173" stroke="#7fb0c4" stroke-width="2" fill="none"/>
+    <path d="M173 40 V20 M250 40 V20 M173 26 H250" stroke="currentColor" stroke-width="1" fill="none" opacity=".55"/>
+    <g font-size="15" fill="currentColor" text-anchor="middle">
+     <text x="288" y="79" data-i="qx_up"></text><text x="375" y="147" data-i="qx_low"></text>
+     <text x="451" y="80" data-i="qx_terr"></text><text x="208" y="190" data-i="qx_cov"></text>
+     <text x="325" y="212" data-i="qx_slab"></text><text x="545" y="246" data-i="qx_pil"></text><text x="560" y="148" data-i="qx_deck"></text>
+     <text x="104" y="80" data-i="qx_br"></text><text x="211" y="16" font-size="13">1/3</text>
+    </g>
+   </svg>
+   <figcaption class="cap" data-i="qx_cap"></figcaption>
+  </figure>
  </div>
  <div>
   <h2 data-i="units_h"></h2>
@@ -210,38 +298,41 @@ th.on{color:var(--ink)}
 const TX={
 fr:{kicker:'Bloc 18664, parcelle 43/2 · Mateh Asher · proposition de projet',lang:'עברית',
 title:'Des hébergements légers dans la forêt, sans la déboiser',
-lede:'Le terrain est classé agricole, mais c\'est une forêt en forte pente, coupée par une barre rocheuse : on ne peut pas y cultiver. Nous proposons un tourisme à petite échelle. L\'accueil, le parking et une petite ferme occupent la clairière du haut. Les hébergements autonomes sont posés sur pilotis entre les arbres, reliés par des sentiers et longés par un ruisseau en lacets.',
-variant:'Nombre d\'hébergements',varcap:'Les trois variantes utilisent la même forêt, le même accueil et le même ruisseau.',
-v_all:'Vue d\'ensemble',v_top:'Vue du dessus',v_plat:'Le plateau d\'accueil',v_deck:'Un hébergement de près',v_low:'Depuis le bas',v_wadi:'Le vadi',
+lede:'Le terrain est classé agricole, mais c\'est une forêt en forte pente, coupée par une barre rocheuse : on ne peut pas y cultiver. Nous proposons un tourisme à petite échelle. L\'accueil, le parking et une petite ferme occupent la clairière du haut. Dans la forêt, huit emplacements reçoivent des hébergements touristiques légers, posés en partie sur pilotis entre les arbres : 8 en phase 1, puis 16 en phase 2, deux capsules empilées et décalées par emplacement, sans prendre de nouveau terrain. Des sentiers les relient et un ruisseau descend la pente en lacets.',
+variant:'Phase du projet',ph1:'Phase 1 · 8 hébergements',ph2:'Phase 2 · 16 hébergements',ph_s:['Phase 1','Phase 2'],ph_n:['1','2'],
+varcap:'Les deux phases utilisent les mêmes 8 emplacements, la même forêt, le même accueil et le même ruisseau. En phase 1, la place de la seconde capsule est réservée (en transparence).',
+v_pair:'Deux capsules empilées, de près',v_all:'Vue d\'ensemble',v_top:'Vue du dessus',v_plat:'Le plateau d\'accueil',v_deck:'Un hébergement de près',v_low:'Depuis le bas',v_wadi:'Le vadi',
 read0:'Survolez ou touchez un hébergement ou le terrain. Glissez pour tourner, pincez ou molette pour zoomer.',
-l_ctx:'Paysage autour',gal_h:'Le concept en images',gal_lede:"Des visualisations réalistes du projet, réalisées à partir de la maquette 3D du terrain mesuré et de photos du site. Ce sont des images de concept, pas des photos d'un projet construit.",vid_cap:'Courte vidéo du concept (23 s, sans son).',gal_note:'Images et vidéo générées par IA (FLORA) à partir de la maquette ; les arbres du site font 4 à 5 m. Cliquez sur une image pour l’agrandir.',g1:'Vue d’ensemble : la parcelle sur son versant, le plateau en haut',g2:'Le site vu depuis le versant opposé du vadi',g3:'Le pavillon d’accueil au fond du plateau, et le bassin',g4:'Les hébergements entre les chênes, vus du bas',g5:'Arrière sur dalle creusée, avant sur piliers',g6:'Un hébergement en duplex',g7:'La terrasse, face au vadi',g8:'Le soir : un éclairage bas et chaud',g9:'L’intérieur, tourné vers la forêt',g10:'La petite ferme : quelques chèvres et poules',g11:'Un sentier le long du ruisseau',t_wadi:'Fond du vadi',l_forest:'Forêt',l_rocks:'Rochers',l_proj:'Projet',l_paths:'Sentiers',l_water:'Ruisseau',l_flowers:'Fleurs',l_lines:'Courbes (1 m)',l_tags:'Étiquettes',
+l_ctx:'Paysage autour',gal_h:'Le concept en images',gal_lede:"Des visualisations réalistes du projet, réalisées à partir de la maquette 3D du terrain mesuré et de photos du site. Ce sont des images de concept, pas des photos d'un projet construit.",vid_cap:'Courte vidéo du concept (30 s, avec musique).',gal_note:'Images et vidéo générées par IA (FLORA) à partir de la maquette ; les arbres du site font 4 à 5 m. Cliquez sur une image pour l’agrandir.',g1:'Vue d’ensemble : la parcelle sur son versant, le plateau en haut',g2:'Le site vu depuis le versant opposé du vadi',g3:'Le pavillon d’accueil au fond du plateau, et le bassin',g4:'Les hébergements entre les chênes, vus du bas',g5:'Arrière sur dalle creusée, avant sur piliers',g6:'Deux capsules sur deux niveaux : terrasse sur le toit, préau couvert sous l’avancée',g7:'La terrasse, face au vadi',g8:'Le soir : un éclairage bas et chaud',g9:'L’intérieur, tourné vers la forêt',g10:'La petite ferme : quelques chèvres et poules',g11:'Un sentier le long du ruisseau',g12:'Deux capsules empilées et décalées : terrasse devant, préau derrière',t_wadi:'Fond du vadi',l_forest:'Forêt',l_rocks:'Rochers',l_proj:'Projet',l_paths:'Sentiers',l_water:'Ruisseau',l_flowers:'Fleurs',l_lines:'Courbes (1 m)',l_tags:'Étiquettes',
 m_occ:'Naturel',m_slope:'Pentes',m_alt:'Altitude',relief:'Relief ',exnote:'Au-delà de ×1, seules les hauteurs du terrain sont exagérées : les arbres et les hébergements gardent leur vraie taille.',
 load:'Chargement de la maquette…',kb:'Ko',fail:'La maquette n\'a pas pu être chargée',
-f_units:'{n} hébergements',f_units_c:'{beds} couchages, {m2} m² habitables',
+f_units:'{n} hébergements',f_units_c:'{beds} couchages, {m2} m² habitables, sur {s} emplacements',
 f_foot:'{p}\u202f%',f_foot_c:'de la parcelle couverte par les hébergements et leurs terrasses ({m} m²)',
 f_path:'{m} m',f_path_c:'de sentiers à pied, 1,5 m de large',
-f_dmin:'{m} m',f_dmin_c:'au minimum entre deux hébergements',
+f_dmin:'{m} m',f_dmin_c:'au minimum entre deux emplacements',
 t_pav:'Pavillon : restaurant, petits-déjeuners, mini-market',t_park:'Parking ({n} places)',t_basin:'Bassin d\'accueil (poissons)',t_farm:'Petite ferme (chèvres, poules)',
 t_ridge:'Barre rocheuse (position approximative)',t_access:'Accès (à confirmer)',t_low:'Bassin bas, pompe de remontée',
 t_hi:'Point haut {a} m',t_lo:'Point bas {a} m',t_431:'Parcelle 43/1 (hors projet)',t_road:'Route 43/3',
 z_wood:'Bois naturel',z_open:'Clairière',z_road:'Route 43/3',interp:'interpolé',
 r_terrain:'<b>{a} m</b> · pente {s} % · {z}',
-r_unit:'<b>Hébergement {id}</b> · {name} · {m2} m² · {beds} couchages · {f} % sur dalle · piliers jusqu\'à {st} m · sol à {g} m',
+r_unit:'<b>Hébergement {id}</b> · emplacement {slot}, capsule du {lv} · phase {ph} · {name} · {m2} m² · {beds} couchages · {f} % sur dalle · piliers jusqu\'à {st} m · sol à {g} m',
+r_res:'<b>Place réservée</b> · emplacement {slot}, capsule du haut, construite en phase 2',lv_low:'bas',lv_up:'haut',on_roof:'sur le toit',r_up:'<b>Hébergement {id}</b> · emplacement {slot}, capsule du haut · phase {ph} · {name} · {m2} m² · {beds} couchages · posée sur le toit de la capsule du bas, l\'arrière sur de fins piliers ({st} m), terrasse devant, préau derrière, passerelle de {br} m depuis la pente',ov:'{a} à {b}',
 lg_wood:'Bois naturel',lg_open:'Clairière',lg_road:'Route 43/3',lg_interp:'Zone interpolée',lg_431:'Limite de la parcelle 43/1',lg_path:'Sentier',lg_water:'Ruisseau',
 sl:['Moins de 10 %','10 à 20 %','20 à 35 %','Plus de 35 %'],
-mS:'E07 simple',mL:'V09 grand',mD:'Duplex',
+mS:'E07',mL:'V09',
 prog_h:'Tout l\'accueil tient sur la clairière existante',
 prog:[['Pavillon léger','≈ 18 × 9 m avec terrasse couverte : restaurant ou salle des petits-déjeuners, et un mini-market de ≈ 6 × 5 m. Construction légère, sur la clairière, face à la vue.'],
 ['Parking','{bays} places en gravier sur la clairière, près de l\'accès au nord. Aucune voiture dans la forêt. Le pavillon est au fond du plateau, contre la limite est.'],
 ['Bassin et ruisseau','Un bassin de ≈ 9 × 5 m avec des poissons à l\'entrée. L\'eau descend jusqu\'en bas du terrain par un ruisseau en lacets de ≈ {s} m, avec de petites cascades, puis une pompe la remonte.'],
 ['Petite ferme','≈ 16 × 11 m clôturés, quelques chèvres et poules, un abri. À taille humaine.'],
-['Hébergements posés sur la pente','Disposés comme des rayons de soleil depuis le plateau, tournés vers la pente. La moitié aux trois quarts arrière de chaque hébergement repose sur une petite dalle creusée dans la pente à la pelleteuse ; l\'avant avance en porte-à-faux sur des piliers (jusqu\'à {st} m) pour la vue. Aucun ne fait face à la terrasse d\'un autre.'],
+['Hébergements empilés en quinconce','Huit emplacements, disposés comme des rayons de soleil depuis le plateau et tournés vers le vadi. Chacun reçoit à terme deux capsules empilées, dans le même axe. Celle du bas (V09) repose à l\'arrière sur une petite dalle creusée dans la pente à la pelleteuse, et à l\'avant sur des piliers (jusqu\'à {st} m). Celle du haut (E07) est posée sur son toit, reculée vers la pente d\'un tiers de sa longueur : elle dépasse de {oh} m derrière la capsule du bas, et ce dépassement repose sur de fins piliers ({rp} m, plus courts qu\'à l\'avant car le terrain monte). Devant, la partie libre du toit du bas devient la terrasse de l\'unité du haut ({terr} m de profondeur, avec garde-corps). Derrière, sous le dépassement, un préau couvert au niveau du sol (environ {pm2} m², {head} m sous plafond). Tout à l\'avant, une petite terrasse en bois sur pieds prolonge l\'unité du bas vers le vadi. On entre dans l\'unité du haut par une courte passerelle depuis la pente ({br} m). Aucune capsule ne fait face à la terrasse d\'un autre emplacement.'],
+['Deux phases, sans nouveau terrain','Phase 1 : les 8 capsules du bas, une par emplacement ({b1} couchages). Phase 2 : les 8 capsules du haut, posées sur celles du bas ({b2} couchages en tout). La place de la phase 2 est réservée dès la phase 1 : l\'emprise au sol ne grandit presque pas, seuls s\'ajoutent le préau, la passerelle et de courts sentiers.'],
 ['Sentiers fleuris','Des sentiers de 1,5 m qui serpentent entre les arbres. Plantes locales le long des sentiers : romarin, sauge, lavande, ciste, anémone, genêt.']],
-units_h:'Les hébergements de la variante',units_cap:'Sur dalle : part de la longueur posée sur la dalle creusée dans la pente. Piliers : hauteur maximale sous l\'avant. Altitude : sol au centre. Duplex : deux niveaux, ≈ 70 m².',
-u_cols:['N°','Modèle','Surface','Couchages','Sur dalle','Piliers','Altitude'],
-cmp_h:'Trois variantes, la même forêt',
-cmp_cap:'Arbres touchés : arbres de la forêt modélisée dont le tronc tombe sous un hébergement, un sentier ou le ruisseau. Chiffre indicatif : sur place, chaque hébergement sera ajusté entre les vrais arbres.',
-cmp_rows:[['n','Hébergements'],['beds','Couchages'],['m2','Surface habitable (m²)'],['foot','Hébergements et terrasses (m²)'],['foot_pct','Part de la parcelle (%)'],['path','Sentiers (m)'],['wood_pct','Part de la forêt touchée, sentiers compris (%)'],['dmin','Distance minimale entre hébergements (m)'],['bays','Places de parking'],['trees_cut','Arbres touchés (indicatif)']],
+units_h:'Les hébergements de la phase choisie',units_cap:'Emplacement : numéro de l\'emplacement, capsule du bas ou du haut. Sur dalle : part de la longueur posée sur la dalle creusée dans la pente (la capsule du haut repose sur le toit du bas, sans dalle). Piliers : hauteur maximale sous l\'avant. Altitude : sol au centre.',
+u_cols:['N°','Emplacement','Modèle','Surface','Couchages','Sur dalle','Piliers','Altitude'],
+cmp_h:'Deux phases, les mêmes 8 emplacements',
+cmp_cap:'Écart minimal : entre deux capsules de deux emplacements différents. Arbres touchés : arbres de la forêt modélisée dont le tronc tombe sous un hébergement, un sentier ou le ruisseau. Chiffre indicatif : sur place, chaque hébergement sera ajusté entre les vrais arbres.',
+cmp_rows:[['n','Hébergements'],['sites','Emplacements'],['beds','Couchages'],['m2','Surface habitable (m²)'],['foot','Hébergements et terrasses (m²)'],['foot_pct','Part de la parcelle (%)'],['path','Sentiers (m)'],['wood_pct','Part de la forêt touchée, sentiers compris (%)'],['dmin','Distance minimale entre emplacements (m)'],['bays','Places de parking'],['trees_cut','Arbres touchés (indicatif)']],
 slope_h:'94 % du terrain dépasse 10 % de pente',slope_cap:'Repères : jusqu\'à 10 %, on peut cultiver ou bâtir sans gros terrassement ; au-delà de 20 %, la culture mécanisée n\'est plus possible ; au-delà de 35 %, il faut des murs de soutènement.',
 zones_h:'Seule la clairière est en pente douce',zones_cap:'Limites de la clairière et du bois d\'après le relevé de 2026. La route a la pente du terrain naturel, pas celle de la chaussée.',
 z_cols:['Zone','Surface','Pente moy.','Altitude'],
@@ -250,46 +341,54 @@ meth:['<b>Relief :</b> courbes de niveau du plan de division de 2004 (une par m�
 '<b>Contour :</b> relevé RTK de 2026. Surface modélisée 33 508 m², 0,6 % de moins que le chiffre officiel. La parcelle 43/1 (9 060 m², à l\'est du trait rouge) est hors projet.',
 '<b>Forêt, buissons et rochers :</b> illustration générée d\'après la photo aérienne et les photos du site (chênes à plusieurs troncs de 3 à 6 m, sol de feuilles brun-rouge, dalles de calcaire). Ce ne sont pas les arbres réels. Les photos de drone permettront de placer chaque hébergement entre les vrais arbres.',
 '<b>Barre rocheuse :</b> position approximative, déduite de la bande la plus raide au milieu du terrain et de la photo aérienne.',
-'<b>Hébergements :</b> à l\'échelle des modèles fournis : E07 11,5 × 3,3 m (38 m²), V09 12,5 × 4 m (50 m²), duplex ≈ 70 m² sur deux niveaux. Pour chacun, on garde la plus grande dalle possible (75 % de la longueur, au moins 50 %) sans creuser plus de 2,6 m ; la hauteur des piliers de l\'avant est calculée sur le relief.',
+'<b>Hébergements :</b> à l\'échelle des modèles fournis : en bas V09, 12,5 × 4 m (50 m², 4 couchages) ; en haut E07, 11,5 × 3,3 m (38 m², 2 couchages). Pour chaque capsule du bas, on garde la plus grande dalle possible (75 % de la longueur, au moins 50 %) sans creuser plus de 2,6 m. La capsule du haut est posée sur son toit, plancher {rise} m plus haut, reculée de {oh} m vers la pente ; la partie qui dépasse derrière repose sur deux fins piliers posés sur le sol du préau. Ce sol reste au niveau du terrain quand il laisse 2,6 m sous le plancher du haut ; sinon il est un peu nivelé (2,6 m de déblai au plus), sans descendre sous 2,3 m de hauteur libre. La passerelle part de la pente derrière, presque de plain-pied ; là où la pente est douce, quelques marches y mènent. Un contrôle vérifie qu\'aucun emplacement n\'en chevauche un autre ni ne touche la barre rocheuse, et qu\'aucune capsule ne rentre dans le sol sous son avant.',
 '<b>Sentiers et ruisseau :</b> tracés automatiquement sur le relief. Les sentiers restent autour de 12 à 15 % de pente quand c\'est possible ; le ruisseau descend en lacets avec de petites cascades.',
 '<b>Paysage autour :</b> relief public ouvert (modèle d\'élévation mondial, environ 30 m de résolution d\'origine), calé sur notre relevé (écart moyen 3 m) sur 1,2 km autour de la parcelle. Il montre la forme du vadi et des versants, pas les arbres ni les constructions ; ses couleurs sont illustratives.',
 '<b>Pavillon, ferme, bassin, parking :</b> tailles indicatives. L\'accès au parking par le nord est à confirmer.',
 'Cette maquette sert à présenter l\'idée. Elle ne remplace ni un relevé des arbres, ni une étude technique.'],
-foot:'Bloc 18664, parcelle 43/2 (et route 43/3). Sources : plan de division 2004, plan d\'état existant RTK 2026, photo aérienne 1:5000. Altitudes en mètres au-dessus de la mer.'},
+foot:'Bloc 18664, parcelle 43/2 (et route 43/3). Sources : plan de division 2004, plan d\'état existant RTK 2026, photo aérienne 1:5000. Altitudes en mètres au-dessus de la mer.',
+pdf:'Dossier PDF (français)',vdl:'Télécharger la vidéo (MP4, 7 Mo)',
+fs_open:'Plein écran',fs_close:'Quitter le plein écran',panel_open:'Commandes',panel_close:'Fermer le panneau',panel_h:'Commandes',panel_views:'Vues',
+lb_prev:'Image précédente',lb_next:'Image suivante',lb_close:'Fermer',lb_n:'{i} / {n}',lb_label:'Visionneuse d’images',
+qx_t:'Deux capsules empilées et décalées, vue de côté',qx_up:'Capsule du haut (E07)',qx_low:'Capsule du bas (V09)',qx_terr:'Terrasse',qx_cov:'Préau couvert',qx_slab:'Dalle creusée',qx_pil:'Piliers',qx_br:'Passerelle',qx_deck:'Terrasse du bas',
+qx_cap:'Schéma, vue de côté, sur une pente de 28 %. La capsule du haut est posée sur le toit de celle du bas, reculée d’un tiers de sa longueur vers la pente : devant, la terrasse sur le toit ; derrière, le préau couvert sous la partie qui dépasse, portée par de fins piliers ; à l’avant, une petite terrasse en bois sur pieds pour l’unité du bas ; une passerelle relie la pente à la porte arrière de l’unité du haut.'},
 he:{kicker:'גוש 18664, חלקה 43/2 · מטה אשר · הצעת פרויקט',lang:'Français',
 title:'יחידות אירוח קלות בתוך החורשה, בלי לכרות אותה',
-lede:'הקרקע מוגדרת חקלאית, אבל בפועל זו חורשה בשיפוע חזק שחוצה אותה רצועת סלע: אי אפשר לעבד אותה. אנו מציעים תיירות בקנה מידה קטן. הקבלה, החניה וחווה קטנה ממוקמות בשטח הפתוח בחלק העליון. יחידות אירוח עצמאיות מוצבות על עמודים בין העצים, מחוברות בשבילים ולאורכן זורם פלג מים בפיתולים.',
-variant:'מספר יחידות אירוח',varcap:'שלוש החלופות משתמשות באותה חורשה, באותה קבלה ובאותו פלג מים.',
-v_all:'מבט כללי',v_top:'מבט על',v_plat:'רחבת הקבלה',v_deck:'יחידה מקרוב',v_low:'מלמטה',v_wadi:'הוואדי',
+lede:'הקרקע מוגדרת חקלאית, אבל בפועל זו חורשה בשיפוע חזק שחוצה אותה רצועת סלע: אי אפשר לעבד אותה. אנו מציעים תיירות בקנה מידה קטן. הקבלה, החניה וחווה קטנה ממוקמות בשטח הפתוח בחלק העליון. בתוך החורשה, שמונה אתרים מקבלים יחידות אירוח תיירותיות קלות, חלקן על עמודים בין העצים: 8 יחידות בשלב א\', ו-16 בשלב ב\', שתי קפסולות זו על זו בהיסט בכל אתר, בלי לתפוס קרקע נוספת. שבילים מחברים ביניהן, ופלג מים יורד במדרון בפיתולים.',
+variant:'שלב הפרויקט',ph1:'שלב א\' · 8 יחידות אירוח',ph2:'שלב ב\' · 16 יחידות אירוח',ph_s:['שלב א\'','שלב ב\''],ph_n:['א\'','ב\''],
+varcap:'שני השלבים משתמשים באותם 8 אתרים, באותה חורשה, באותה קבלה ובאותו פלג מים. בשלב א\' המקום של הקפסולה השנייה שמור (מוצג בשקיפות).',
+v_pair:'שתי קפסולות זו על זו, מקרוב',v_all:'מבט כללי',v_top:'מבט על',v_plat:'רחבת הקבלה',v_deck:'יחידה מקרוב',v_low:'מלמטה',v_wadi:'הוואדי',
 read0:'העבירו את העכבר או געו ביחידה או בשטח. גררו כדי לסובב, צבטו או גללו כדי להתקרב.',
-l_ctx:'הנוף מסביב',gal_h:'הרעיון בתמונות',gal_lede:'הדמיות מציאותיות של הפרויקט, שנעשו על בסיס המודל התלת-ממדי של השטח שנמדד ותמונות מהאתר. אלה תמונות רעיון, לא צילומים של פרויקט שנבנה.',vid_cap:'סרטון קצר של הרעיון (23 שניות, ללא קול).',gal_note:'התמונות והסרטון נוצרו בבינה מלאכותית (FLORA) על בסיס המודל; העצים באתר בגובה 4 עד 5 מ\'. לחצו על תמונה כדי להגדיל.',g1:'מבט כללי: החלקה במדרון, הרחבה למעלה',g2:'האתר מהמדרון שממול',g3:'ביתן הקבלה בקצה הרחבה, והבריכה',g4:'יחידות האירוח בין האלונים, מבט מלמטה',g5:'החלק האחורי על משטח חפור, הקדמי על עמודים',g6:'יחידה דו-מפלסית',g7:'המרפסת, מול הוואדי',g8:'בערב: תאורה נמוכה וחמה',g9:'הפנים, פתוח אל החורש',g10:'החווה הקטנה: כמה עזים ותרנגולות',g11:'שביל לאורך הפלג',t_wadi:'ערוץ הוואדי',l_forest:'חורשה',l_rocks:'סלעים',l_proj:'פרויקט',l_paths:'שבילים',l_water:'פלג מים',l_flowers:'פרחים',l_lines:'קווי גובה (1 מ\')',l_tags:'תוויות',
+l_ctx:'הנוף מסביב',gal_h:'הרעיון בתמונות',gal_lede:'הדמיות מציאותיות של הפרויקט, שנעשו על בסיס המודל התלת-ממדי של השטח שנמדד ותמונות מהאתר. אלה תמונות רעיון, לא צילומים של פרויקט שנבנה.',vid_cap:'סרטון קצר של הרעיון (30 שניות, עם מוזיקה).',gal_note:'התמונות והסרטון נוצרו בבינה מלאכותית (FLORA) על בסיס המודל; העצים באתר בגובה 4 עד 5 מ\'. לחצו על תמונה כדי להגדיל.',g1:'מבט כללי: החלקה במדרון, הרחבה למעלה',g2:'האתר מהמדרון שממול',g3:'ביתן הקבלה בקצה הרחבה, והבריכה',g4:'יחידות האירוח בין האלונים, מבט מלמטה',g5:'החלק האחורי על משטח חפור, הקדמי על עמודים',g6:'שתי קפסולות בשני מפלסים: מרפסת על הגג, סככה מקורה מתחת לבליטה',g7:'המרפסת, מול הוואדי',g8:'בערב: תאורה נמוכה וחמה',g9:'הפנים, פתוח אל החורש',g10:'החווה הקטנה: כמה עזים ותרנגולות',g11:'שביל לאורך הפלג',g12:'שתי קפסולות זו על זו בהיסט: מרפסת מלפנים, סככה מאחור',t_wadi:'ערוץ הוואדי',l_forest:'חורשה',l_rocks:'סלעים',l_proj:'פרויקט',l_paths:'שבילים',l_water:'פלג מים',l_flowers:'פרחים',l_lines:'קווי גובה (1 מ\')',l_tags:'תוויות',
 m_occ:'טבעי',m_slope:'שיפועים',m_alt:'גובה',relief:'הגבהה ',exnote:'מעל ×1 רק גובה הקרקע מוגדל: העצים והיחידות שומרים על גודלם האמיתי.',
 load:'טוען את המודל…',kb:'KB',fail:'לא ניתן היה לטעון את המודל',
-f_units:'{n} יחידות אירוח',f_units_c:'{beds} מקומות לינה, {m2} מ"ר בנוי',
+f_units:'{n} יחידות אירוח',f_units_c:'{beds} מקומות לינה, {m2} מ"ר בנוי, ב-{s} אתרים',
 f_foot:'{p}%',f_foot_c:'מהחלקה מכוסים ביחידות ובמרפסות ({m} מ"ר)',
 f_path:'{m} מ\'',f_path_c:'שבילים להולכי רגל, ברוחב 1.5 מ\'',
-f_dmin:'{m} מ\'',f_dmin_c:'מרחק מינימלי בין שתי יחידות',
+f_dmin:'{m} מ\'',f_dmin_c:'מרחק מינימלי בין שני אתרים',
 t_pav:'ביתן: מסעדה, ארוחות בוקר, מינימרקט',t_park:'חניה ({n} מקומות)',t_basin:'בריכת נוי בכניסה (דגים)',t_farm:'חווה קטנה (עזים, תרנגולות)',
 t_ridge:'רצועת סלע (מיקום משוער)',t_access:'גישה (לבדיקה)',t_low:'בריכה תחתונה, משאבה להחזרת המים',
 t_hi:'הנקודה הגבוהה {a} מ\'',t_lo:'הנקודה הנמוכה {a} מ\'',t_431:'חלקה 43/1 (מחוץ לפרויקט)',t_road:'דרך 43/3',
 z_wood:'חורשה טבעית',z_open:'שטח פתוח',z_road:'דרך 43/3',interp:'משוחזר',
 r_terrain:'<b>{a} מ\'</b> · שיפוע {s}% · {z}',
-r_unit:'<b>יחידה {id}</b> · {name} · {m2} מ"ר · {beds} מקומות לינה · {f}% על משטח · עמודים עד {st} מ\' · קרקע בגובה {g} מ\'',
+r_unit:'<b>יחידה {id}</b> · אתר {slot}, קפסולה {lv} · שלב {ph} · {name} · {m2} מ"ר · {beds} מקומות לינה · {f}% על משטח · עמודים עד {st} מ\' · קרקע בגובה {g} מ\'',
+r_res:'<b>מקום שמור</b> · אתר {slot}, קפסולה עליונה, תיבנה בשלב ב\'',lv_low:'תחתונה',lv_up:'עליונה',on_roof:'על הגג',r_up:'<b>יחידה {id}</b> · אתר {slot}, קפסולה עליונה · שלב {ph} · {name} · {m2} מ"ר · {beds} מקומות לינה · מונחת על גג הקפסולה התחתונה, החלק האחורי על עמודים דקים ({st} מ\'), מרפסת מלפנים, סככה מאחור, גשר של {br} מ\' מהמדרון',ov:'{a} עד {b}',
 lg_wood:'חורשה טבעית',lg_open:'שטח פתוח',lg_road:'דרך 43/3',lg_interp:'אזור משוחזר',lg_431:'גבול חלקה 43/1',lg_path:'שביל',lg_water:'פלג מים',
 sl:['פחות מ-10%','10% עד 20%','20% עד 35%','יותר מ-35%'],
-mS:'E07 רגילה',mL:'V09 גדולה',mD:'דופלקס',
+mS:'E07',mL:'V09',
 prog_h:'כל שטחי הקבלה נמצאים בשטח הפתוח הקיים',
 prog:[['ביתן קל','כ-18 × 9 מ\' עם מרפסת מקורה: מסעדה או חדר אוכל לארוחות בוקר, ומינימרקט של כ-6 × 5 מ\'. בנייה קלה, בשטח הפתוח, מול הנוף.'],
 ['חניה','{bays} מקומות חניה מחצץ בשטח הפתוח, ליד הגישה מצפון. אין רכבים בתוך החורשה. הביתן נמצא בקצה הרחבה, ליד הגבול המזרחי.'],
 ['בריכה ופלג מים','בריכת נוי של כ-9 × 5 מ\' עם דגים בכניסה. המים יורדים עד תחתית השטח בפלג מתפתל של כ-{s} מ\', עם מפלים קטנים, ומשאבה מחזירה אותם למעלה.'],
 ['חווה קטנה','כ-16 × 11 מ\' מגודרים, כמה עזים ותרנגולות ומחסה. בקנה מידה אנושי.'],
-['יחידות אירוח על המדרון','מסודרות כמו קרני שמש מהרחבה ופונות אל המדרון. מחצית עד שלושה רבעים מהחלק האחורי של כל יחידה נשענים על משטח בטון קטן שנחפר במדרון בעזרת מחפר; החלק הקדמי בולט מעל המדרון על עמודים (עד {st} מ\') בשביל הנוף. אף יחידה אינה פונה אל המרפסת של יחידה אחרת.'],
+['יחידות אירוח זו על זו, בהיסט','שמונה אתרים, מסודרים כמו קרני שמש מהרחבה ופונים אל הוואדי. בכל אתר יוצבו בסופו של דבר שתי קפסולות זו על זו, באותו כיוון. התחתונה (V09) נשענת מאחור על משטח בטון קטן שנחפר במדרון בעזרת מחפר, ומלפנים על עמודים (עד {st} מ\'). העליונה (E07) מונחת על הגג שלה, מוסטת לאחור לכיוון המדרון בשליש מאורכה: היא בולטת {oh} מ\' מאחורי התחתונה, והחלק הבולט נשען על עמודים דקים ({rp} מ\', קצרים מאלה שבחזית כי הקרקע עולה). מלפנים, החלק הפנוי של הגג התחתון הופך למרפסת של היחידה העליונה (עומק {terr} מ\', עם מעקה). מאחור, מתחת לחלק הבולט, סככה מקורה בגובה הקרקע (כ-{pm2} מ"ר, גובה {head} מ\'). בחזית, מרפסת עץ קטנה על רגליים מאריכה את היחידה התחתונה לכיוון הוואדי. הכניסה ליחידה העליונה היא בגשר קצר מהמדרון ({br} מ\'). אף יחידה אינה פונה אל המרפסת של אתר אחר.'],
+['שני שלבים, בלי קרקע נוספת','שלב א\': 8 הקפסולות התחתונות, אחת בכל אתר ({b1} מקומות לינה). שלב ב\': 8 הקפסולות העליונות, מעל התחתונות ({b2} מקומות לינה בסך הכול). המקום לשלב ב\' שמור כבר בשלב א\': השטח התפוס כמעט אינו גדל, נוספים רק הסככה, הגשר ושבילים קצרים.'],
 ['שבילים פורחים','שבילים ברוחב 1.5 מ\' שמתפתלים בין העצים. צמחייה מקומית לאורכם: רוזמרין, מרווה, לבנדר, לוטם, כלנית, רתם.']],
-units_h:'יחידות האירוח בחלופה',units_cap:'על משטח: החלק מאורך היחידה שנשען על המשטח החפור במדרון. עמודים: הגובה המרבי מתחת לחלק הקדמי. גובה: הקרקע במרכז. דופלקס: שתי קומות, כ-70 מ"ר.',
-u_cols:['מס\'','דגם','שטח','מקומות לינה','על משטח','עמודים','גובה'],
-cmp_h:'שלוש חלופות, אותה חורשה',
-cmp_cap:'עצים מושפעים: עצים בחורשה המדומה שהגזע שלהם נופל מתחת ליחידה, לשביל או לפלג. נתון אינדיקטיבי בלבד: בשטח, כל יחידה תמוקם בין העצים האמיתיים.',
-cmp_rows:[['n','יחידות אירוח'],['beds','מקומות לינה'],['m2','שטח בנוי (מ"ר)'],['foot','יחידות ומרפסות (מ"ר)'],['foot_pct','חלק מהחלקה (%)'],['path','שבילים (מ\')'],['wood_pct','חלק מהחורשה שמושפע, כולל שבילים (%)'],['dmin','מרחק מינימלי בין יחידות (מ\')'],['bays','מקומות חניה'],['trees_cut','עצים מושפעים (אינדיקטיבי)']],
+units_h:'יחידות האירוח בשלב שנבחר',units_cap:'אתר: מספר האתר, קפסולה תחתונה או עליונה. על משטח: החלק מאורך היחידה שנשען על המשטח החפור במדרון (העליונה מונחת על גג התחתונה, בלי משטח). עמודים: הגובה המרבי מתחת לחלק הקדמי. גובה: הקרקע במרכז.',
+u_cols:['מס\'','אתר','דגם','שטח','מקומות לינה','על משטח','עמודים','גובה'],
+cmp_h:'שני שלבים, אותם 8 אתרים',
+cmp_cap:'מרחק מינימלי: בין שתי קפסולות בשני אתרים שונים. עצים מושפעים: עצים בחורשה המדומה שהגזע שלהם נופל מתחת ליחידה, לשביל או לפלג. נתון אינדיקטיבי בלבד: בשטח, כל יחידה תמוקם בין העצים האמיתיים.',
+cmp_rows:[['n','יחידות אירוח'],['sites','אתרים'],['beds','מקומות לינה'],['m2','שטח בנוי (מ"ר)'],['foot','יחידות ומרפסות (מ"ר)'],['foot_pct','חלק מהחלקה (%)'],['path','שבילים (מ\')'],['wood_pct','חלק מהחורשה שמושפע, כולל שבילים (%)'],['dmin','מרחק מינימלי בין אתרים (מ\')'],['bays','מקומות חניה'],['trees_cut','עצים מושפעים (אינדיקטיבי)']],
 slope_h:'ב-94% מהשטח השיפוע עולה על 10%',slope_cap:'קווים מנחים: עד 10% אפשר לעבד או לבנות בלי עבודות עפר גדולות; מעל 20% עיבוד ממוכן כבר אינו אפשרי; מעל 35% נדרשים קירות תמך.',
 zones_h:'רק השטח הפתוח מתון',zones_cap:'גבולות השטח הפתוח והחורשה לפי מדידת 2026. השיפוע של הדרך הוא שיפוע הקרקע הטבעית, לא של הכביש.',
 z_cols:['אזור','שטח','שיפוע ממוצע','גובה'],
@@ -298,12 +397,17 @@ meth:['<b>פני השטח:</b> קווי גובה מתשריט החלוקה מש�
 '<b>גבולות:</b> מדידת RTK משנת 2026. שטח המודל 33,508 מ"ר, 0.6% פחות מהשטח הרשמי. חלקה 43/1 (9,060 מ"ר, ממזרח לקו האדום) מחוץ לפרויקט.',
 '<b>חורשה, שיחים וסלעים:</b> הדמיה שנוצרה לפי תצלום האוויר והתמונות מהשטח (אלונים רב-גזעיים בגובה 3 עד 6 מ\', קרקע מכוסה עלים בגוון חום-אדמדם, משטחי סלע גיר). אלה אינם העצים האמיתיים. תצלומי רחפן יאפשרו למקם כל יחידה בין העצים האמיתיים.',
 '<b>רצועת הסלע:</b> מיקום משוער, לפי הרצועה התלולה ביותר באמצע השטח ולפי תצלום האוויר.',
-'<b>יחידות האירוח:</b> בקנה מידה של הדגמים שנשלחו: E07 בגודל 11.5 × 3.3 מ\' (38 מ"ר), V09 בגודל 12.5 × 4 מ\' (50 מ"ר), דופלקס של כ-70 מ"ר בשתי קומות. לכל יחידה נבחר המשטח הגדול ביותר (75% מהאורך, לפחות 50%) בלי לחפור יותר מ-2.6 מ\'; גובה העמודים בחלק הקדמי חושב לפי פני השטח.',
+'<b>יחידות האירוח:</b> בקנה מידה של הדגמים שנשלחו: למטה V09 בגודל 12.5 × 4 מ\' (50 מ"ר, 4 מקומות לינה); למעלה E07 בגודל 11.5 × 3.3 מ\' (38 מ"ר, 2 מקומות לינה). לכל קפסולה תחתונה נבחר המשטח הגדול ביותר (75% מהאורך, לפחות 50%) בלי לחפור יותר מ-2.6 מ\'. העליונה מונחת על הגג שלה, הרצפה גבוהה ב-{rise} מ\', ומוסטת לאחור ב-{oh} מ\' לכיוון המדרון; החלק הבולט מאחור נשען על שני עמודים דקים שעומדים על רצפת הסככה. הרצפה הזו נשארת בגובה הקרקע כשנשארים 2.6 מ\' עד רצפת העליונה; אחרת היא מיושרת מעט (חפירה של עד 2.6 מ\'), בלי לרדת מתחת ל-2.3 מ\' גובה פנוי. הגשר יוצא מהמדרון שמאחור, כמעט באותו מפלס; היכן שהמדרון מתון, כמה מדרגות מובילות אליו. בדיקה ממוחשבת מוודאת שאף אתר אינו חופף לאחר ואינו נוגע ברצועת הסלע, ושאף קפסולה אינה נכנסת לקרקע מתחת לחלק הקדמי שלה.',
 '<b>שבילים ופלג המים:</b> שורטטו אוטומטית לפי פני השטח. השבילים שומרים על שיפוע של כ-12 עד 15% במידת האפשר; הפלג יורד בפיתולים עם מפלים קטנים.',
 '<b>הנוף מסביב:</b> מודל גבהים ציבורי ופתוח (רזולוציה מקורית של כ-30 מ\'), מותאם למדידה שלנו (סטייה ממוצעת של 3 מ\') ברדיוס של 1.2 ק"מ סביב החלקה. הוא מראה את צורת הוואדי והמדרונות, לא עצים או מבנים; הצבעים להמחשה בלבד.',
 '<b>ביתן, חווה, בריכה וחניה:</b> מידות משוערות. הגישה לחניה מצפון טעונה בדיקה.',
 'המודל נועד להציג את הרעיון. הוא אינו מחליף סקר עצים או תכנון הנדסי.'],
-foot:'גוש 18664, חלקה 43/2 (ודרך 43/3). מקורות: תשריט חלוקה 2004, תכנית מצב קיים RTK 2026, תצלום אוויר 1:5000. גבהים במטרים מעל פני הים.'}};
+foot:'גוש 18664, חלקה 43/2 (ודרך 43/3). מקורות: תשריט חלוקה 2004, תכנית מצב קיים RTK 2026, תצלום אוויר 1:5000. גבהים במטרים מעל פני הים.',
+pdf:'תיק PDF (עברית)',vdl:'הורדת הסרטון (MP4, 7 מ"ב)',
+fs_open:'מסך מלא',fs_close:'יציאה ממסך מלא',panel_open:'פקדים',panel_close:'סגירת החלונית',panel_h:'פקדים',panel_views:'מבטים',
+lb_prev:'התמונה הקודמת',lb_next:'התמונה הבאה',lb_close:'סגירה',lb_n:'{i} מתוך {n}',lb_label:'מציג תמונות',
+qx_t:'שתי קפסולות זו על זו בהיסט, מבט מהצד',qx_up:'קפסולה עליונה (E07)',qx_low:'קפסולה תחתונה (V09)',qx_terr:'מרפסת',qx_cov:'סככה מקורה',qx_slab:'משטח חפור',qx_pil:'עמודים',qx_br:'גשר',qx_deck:'מרפסת תחתונה',
+qx_cap:'סכמה, מבט מהצד, על מדרון של 28%. הקפסולה העליונה מונחת על גג התחתונה, מוסטת לאחור בשליש מאורכה לכיוון המדרון: מלפנים המרפסת על הגג; מאחור הסככה המקורה מתחת לחלק הבולט, שנשען על עמודים דקים; בחזית מרפסת עץ קטנה על רגליים ליחידה התחתונה; גשר מחבר את המדרון לדלת האחורית של העליונה.'}};
 let L='fr';
 const $=id=>document.getElementById(id);
 const nf=(n,d=0)=>Number(n).toLocaleString(L==='he'?'he-IL':'fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -312,12 +416,60 @@ const pc=v=>L==='he'?v+'%':v+'\u202f%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hooks=[];
-const GAL=['r01_aerien','r02_vadi','r03_pavillon','r04_pente','r05_dalle_piliers','r06_duplex','r07_terrasse','r08_soir','r09_interieur','r10_ferme','r11_sentier'];
-hooks.push(()=>{const g=$('grid');g.textContent='';GAL.forEach((n,i)=>{const a=document.createElement('a');a.href='media/visuels/'+n+'.jpg';a.target='_blank';a.rel='noopener';
-  const im=document.createElement('img');im.src='media/visuels/'+n+'_s.jpg';im.loading='lazy';im.alt=TX[L]['g'+(i+1)];const sp=document.createElement('span');sp.textContent=TX[L]['g'+(i+1)];a.append(im,sp);g.append(a);});
+// gallery: [file, caption key]
+const GAL=[['r01_aerien','g1'],['r02_vadi','g2'],['r03_pavillon','g3'],['r04_pente','g4'],['r12_empile','g12'],['r05_dalle_piliers','g5'],['r06_duplex','g6'],['r07_terrasse','g7'],['r08_soir','g8'],['r09_interieur','g9'],['r10_ferme','g10'],['r11_sentier','g11']];
+// ---------- image viewer (lightbox) ----------
+const lb=$('lb'),lbImg=$('lb-img');let lbI=0,lbFrom=null,lbSwiped=false;
+function lbShow(i){lbI=(i+GAL.length)%GAL.length;const [n,key]=GAL[lbI],cap=TX[L][key];lbImg.src='media/visuels/'+n+'.jpg';lbImg.alt=cap;$('lb-cap').textContent=cap;
+  $('lb-n').textContent=tx('lb_n',{i:lbI+1,n:GAL.length});for(const k of [lbI-1,lbI+1]){const p=new Image();p.src='media/visuels/'+GAL[(k+GAL.length)%GAL.length][0]+'.jpg';}}
+function lbOpen(i,from){lbFrom=from;lbShow(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','');$('lb-x').focus();}
+function lbClose(){if(!lb.open)return;if(lb.close)lb.close();else{lb.removeAttribute('open');if(lbFrom)lbFrom.focus();}}
+const lbStep=fwd=>lbShow(lbI+(fwd?1:-1));
+lb.addEventListener('close',()=>{lbImg.removeAttribute('src');if(lbFrom)lbFrom.focus();});
+$('lb-prev').onclick=()=>lbStep(false);$('lb-next').onclick=()=>lbStep(true);$('lb-x').onclick=lbClose;
+lb.addEventListener('click',e=>{if(lbSwiped){lbSwiped=false;return;}if(e.target.closest('button,img,figcaption'))return;lbClose();});
+lb.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();lbStep((e.key==='ArrowRight')!==(L==='he'));});
+{let p0=null;const area=lb.querySelector('.lb-img');
+ area.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY];});
+ area.addEventListener('pointerup',e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];p0=null;
+   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){lbSwiped=true;setTimeout(()=>{lbSwiped=false;},400);lbStep((dx<0)!==(L==='he'));}});}
+hooks.push(()=>{lb.setAttribute('aria-label',tx('lb_label'));$('lb-prev').setAttribute('aria-label',tx('lb_prev'));$('lb-next').setAttribute('aria-label',tx('lb_next'));$('lb-x').setAttribute('aria-label',tx('lb_close'));if(lb.open)lbShow(lbI);});
+// ---------- documents in the page language only ----------
+hooks.push(()=>{const S=L==='he'?'HE':'FR',p=$('pdf'),v=$('vdl');p.href='dossier/Dossier-Foret-43-2-'+S+'.pdf';p.textContent=tx('pdf');p.hreflang=L;
+  v.href='media/video/Foret-43-2-'+S+'.mp4';v.setAttribute('download','Foret-43-2-'+S+'.mp4');v.textContent=tx('vdl');});
+hooks.push(()=>{const g=$('grid');g.textContent='';GAL.forEach(([n,key],i)=>{const a=document.createElement('a');a.href='media/visuels/'+n+'.jpg';
+  a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();lbOpen(i,a);});
+  const im=document.createElement('img');im.src='media/visuels/'+n+'_s.jpg';im.loading='lazy';im.alt=TX[L][key];const sp=document.createElement('span');sp.textContent=TX[L][key];a.append(im,sp);g.append(a);});
   const v=$('vid'),src='media/video/Foret-43-2-'+(L==='he'?'HE':'FR')+'.mp4';if(v.getAttribute('src')!==src){v.setAttribute('src',src);}});
+// ---------- 3D full screen with a side panel for the controls ----------
+const stage=$('stage3d'),fsb=$('fsbtn'),pnb=$('panbtn'),pan=$('fspanel');let fsOn=false,fsNative=false;
+const homes=['pick','views','ctrl1','ctrl2','legend'].map(id=>{const e=$(id),m=document.createComment(id);e.before(m);return [e,m];});
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function fsLabels(){const t=tx(fsOn?'fs_close':'fs_open');fsb.setAttribute('aria-label',t);$('fslab').textContent=t;
+  $('fsico').setAttribute('d',fsOn?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
+  const op=!pan.hidden;pnb.setAttribute('aria-expanded',String(op));$('panlab').textContent=tx(op?'panel_close':'panel_open');pnb.setAttribute('aria-label',tx(op?'panel_close':'panel_open'));}
+function panel(open,focus){pan.hidden=!open;fsLabels();if(focus)(open?$('fsp-h'):pnb).focus();}
+function enterFs(){if(fsOn)return;fsOn=true;stage.classList.add('is-fs');document.documentElement.classList.add('fs-lock');
+  homes.forEach(([e])=>(e.id==='views'?$('fsp-views'):$('fsp-body')).append(e));pnb.hidden=false;panel(innerWidth>=900);}
+function leaveFs(){if(!fsOn)return;fsOn=false;stage.classList.remove('is-fs');document.documentElement.classList.remove('fs-lock');
+  homes.forEach(([e,m])=>m.after(e));pan.hidden=true;pnb.hidden=true;fsLabels();}
+fsb.onclick=()=>{if(fsOn){if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else leaveFs();fsb.focus();return;}
+  const rq=stage.requestFullscreen||stage.webkitRequestFullscreen;enterFs();fsb.focus();
+  if(rq){try{const r=rq.call(stage);fsNative=true;if(r&&r.catch)r.catch(()=>{fsNative=false;});}catch(e){fsNative=false;}}};  // no API (iPhone): CSS full screen
+const onFsChange=()=>{if(!fsEl()&&fsNative){fsNative=false;leaveFs();fsb.focus();}};
+document.addEventListener('fullscreenchange',onFsChange);document.addEventListener('webkitfullscreenchange',onFsChange);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!fsOn||lb.open)return;e.preventDefault();
+  if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{leaveFs();fsb.focus();}});
+pnb.onclick=()=>panel(pan.hidden,true);$('fsp-x').onclick=()=>panel(false,true);
+hooks.push(fsLabels);
+const WHY={"fr": {"h": "Ce que nous demandons, et pourquoi", "lead": "La parcelle 43/2 est classée agricole, mais c'est une pente boisée et rocheuse qui n'a jamais été cultivée et ne peut pas l'être. Nous demandons d'en changer la destination pour un petit établissement d'hébergement touristique : 16 suites au plus, construites en deux phases, tenues par un seul exploitant, en gardant la forêt.", "kpi": [["32 000 m²", "surface de la parcelle 43/2"], ["24 %", "de pente moyenne ; un quart du terrain au-dessus de 35 %"], ["≈ 1 500", "arbres estimés (de 1 100 à 2 000) ; 67 % de la parcelle sous les couronnes"], ["8 → 16", "suites : 8 en phase 1, 16 au maximum en phase 2"], ["2,8 %", "de la parcelle occupée au sol en phase 2 (2,0 % en phase 1)"], ["5 à 7 %", "des arbres de la maquette touchés par l'implantation automatique ; à réduire sur relevé d'arboriste"]], "sh": "Six raisons de dire oui", "pts": [["Le gouvernement demande plus de lits ici.", "La décision 4194 (2 juin 2026) charge le ministère du Tourisme d'augmenter l'offre de lits dans l'espace touristique situé jusqu'à 9 km de la frontière libanaise, où se trouve très probablement la parcelle."], ["Il n'y a rien d'agricole à protéger.", "La loi limite le rôle de la commission des terres agricoles à ce qui est nécessaire pour préserver l'usage agricole. Pente, roche et forêt l'excluent ici."], ["L'offre d'hébergement s'est effondrée.", "Dans la sous-préfecture d'Acre, les nuitées hôtelières ont baissé de 71 % et les chambres en service de 64 % entre 2019 et 2024. La planificatrice du district Nord a constaté le manque d'offre hôtelière en Galilée occidentale."], ["La forêt reste debout.", "Plus de 97 % du sol reste libre de toute construction. Les capsules se calent dans les trouées ; en phase 2, la seconde se pose sur la première, sans nouvelle clairière."], ["Des emplois et des visiteurs.", "À terme, environ 10 à 12 emplois directs, près de 2 900 visiteurs et environ 3,4 M₪ de dépenses par an dans la région (ordres de grandeur, scénario central)."], ["Un usage verrouillé.", "Un seul exploitant, aucune suite vendue ni attribuée, et tout autre usage inscrit au règlement du plan comme une dérogation substantielle."]], "rt": "La demande", "rp": "Nous demandons l'ouverture d'une démarche de changement de destination de la parcelle 43/2 (bloc 18664), d'agricole à hébergement touristique, pour 16 suites au plus, construites en deux phases, tenues par un seul exploitant, dans le respect de la forêt existante."}, "he": {"h": "מה אנחנו מבקשים, ולמה", "lead": "חלקה 43/2 מסווגת כקרקע חקלאית, אבל בפועל זהו מדרון מיוער וסלעי שמעולם לא עובד ואי אפשר לעבד אותו. אנו מבקשים לשנות את ייעודה למתחם אכסון תיירותי קטן: עד 16 סוויטות, בשני שלבים, בהפעלה של מפעיל אחד, תוך שמירה על החורש.", "kpi": [["32,000 מ\"ר", "שטח חלקה 43/2"], ["24%", "שיפוע ממוצע; רבע מהשטח בשיפוע של יותר מ-35%"], ["כ-1,500", "עצים לפי ההערכה (בין 1,100 ל-2,000); 67% מהחלקה מכוסים בצמרות"], ["מ-8 ל-16", "סוויטות: 8 בשלב א', ועד 16 בשלב ב'"], ["2.8%", "מהחלקה תפוסים בקרקע בשלב ב' (2.0% בשלב א')"], ["5%–7%", "מהעצים במודל נפגעים בהעמדה האוטומטית; המספר יצומצם לפי סקר עצים"]], "sh": "שש סיבות לאשר", "pts": [["הממשלה מבקשת יותר מיטות כאן.", "החלטת ממשלה 4194 (2 ביוני 2026) מטילה על משרד התיירות להגדיל את היצע המיטות במרחב התיירותי שעד 9 ק\"מ מגבול לבנון, ובו ככל הנראה נמצאת החלקה."], ["אין כאן ערך חקלאי שצריך לשמור עליו.", "החוק מגביל את הוועדה לשמירה על קרקע חקלאית למה שנדרש לשמירת השימוש החקלאי. השיפוע, הסלע והחורש שוללים שימוש כזה."], ["היצע האירוח קרס.", "בנפת עכו ירדו הלינות במלונות ב-71% ומספר החדרים הפעילים ב-64% בין 2019 ל-2024. מתכננת מחוז צפון הצביעה על מחסור בהיצע מלונאי בגליל המערבי."], ["החורש נשאר עומד.", "יותר מ-97% מהקרקע נשארים פנויים מכל בינוי. הקפסולות מוצבות קרוב ככל האפשר לקרחות הקיימות; בשלב ב' הקפסולה השנייה מונחת על הראשונה, בלי לפתוח קרחת חדשה."], ["תעסוקה ומבקרים.", "בהיקף המלא: כ-10 עד 12 משרות ישירות, כ-2,900 מבקרים וכ-3.4 מיליון ש\"ח הוצאה באזור בשנה (סדרי גודל, תרחיש מרכזי)."], ["שימוש נעול.", "מפעיל אחד, אף סוויטה אינה נמכרת או מוקצית, וכל שימוש אחר מוגדר בתקנון התכנית כסטייה ניכרת."]], "rt": "הבקשה", "rp": "אנו מבקשים לפתוח הליך לשינוי ייעוד של חלקה 43/2 (גוש 18664) מחקלאות לאכסון תיירותי, לעד 16 סוויטות שייבנו בשני שלבים ויופעלו בידי מפעיל אחד, תוך שמירה על החורש הקיים."}};
+hooks.push(()=>{const w=WHY[L==='he'?'he':'fr'],e=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;};
+ $('why-h').textContent=w.h;$('why-lead').textContent=w.lead;$('why-sh').textContent=w.sh;$('why-rt').textContent=w.rt;$('why-rp').textContent=w.rp;
+ const k=$('why-kpi');k.textContent='';w.kpi.forEach(([a,b])=>{const d=e('div');d.append(e('b',null,a),e('span',null,b));k.append(d);});
+ const o=$('why-pts');o.textContent='';w.pts.forEach(([a,b])=>{const li=e('li');li.append(e('strong',null,a+' '),document.createTextNode(b));o.append(li);});});
+
 function setLang(l){L=l;const h=document.documentElement;h.lang=l;h.dir=l==='he'?'rtl':'ltr';
-  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=TX[l][e.dataset.i];});
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=TX[l][e.dataset.i]??'';});
   $('lang').textContent=TX[l].lang;document.title=l==='he'?'אירוח בחורשה 43/2':'Hébergements en forêt 43/2';
   hooks.forEach(f=>f());}
 setLang(location.hash==='#he'?'he':'fr');
@@ -533,25 +685,49 @@ function start(d,S,CX){
   const waterMat=lin(new THREE.MeshStandardMaterial({color:0x3a93c4,roughness:.2,metalness:.1,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
   const flGeo=new THREE.IcosahedronGeometry(.5,0),FLC=[0x8e6bbf,0x6f86c9,0xe28fb0,0xd93b3b,0xf2efe6,0xe8c23a];
   const carCols=[0xd9d9d9,0x2b2f36,0x8b1e1e,0x3d5a80,0xf0efe9,0x6f7377];
-  let cur='10',vstate=null;
-  function buildVariant(key){cur=key;const V=S.variants[key],vi=['10','15','18'].indexOf(key);
+  // phases: "8" = phase 1 (lower capsules, upper places reserved), "16" = phase 2 (both capsules)
+  const KEYS=Object.keys(S.variants).sort((x,y)=>x-y);let cur=KEYS[0],vstate=null;
+  const ghostMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.3,depthWrite:false}),ghostEdge=new THREE.LineBasicMaterial({color:0x1b1d16,transparent:true,opacity:.55});
+  // stacked pair: the upper capsule stands on the lower roof, pushed back by a third of its length.
+  // In front, the free part of the lower roof is its terrace; behind, a preau under the cantilever.
+  const upOf=(V,u)=>u.level==='low'&&V.units.find(o=>o.slot===u.slot&&o.level==='up');
+  function roofDeck(par,u,up){const M=S.models[u.model],MU=S.models[up.model],a0=up.a_c+MU.L/2+.1,a1=M.L/2-.3,w=M.W-.4,y=M.Hh+.08;if(a1-a0<1)return;
+    box(a1-a0,.12,w,MAT.wood,(a0+a1)/2,y,0,par);
+    const rs=[box(.04,1,w,MAT.rail,a1,y+.56,0,par),box(a1-a0,1,.04,MAT.rail,(a0+a1)/2,y+.56,w/2,par),box(a1-a0,1,.04,MAT.rail,(a0+a1)/2,y+.56,-w/2,par)];
+    rs.forEach(r=>{r.castShadow=false;});box(.06,.06,w,MAT.dark,a1,y+1.08,0,par);}
+  function preau(par,u,up){const M=S.models[u.model],pr=up.preau,y0=pr.floor-u.floor,len=pr.a1-pr.a0,hgt=pr.cut+.3;   // frame of the lower capsule
+    box(len+.3,.3,2*pr.hw,MAT.concrete,(pr.a0+pr.a1)/2+.15,y0-.4,0,par);
+    box(.35,hgt,2*pr.hw+.4,MAT.wall,pr.a0-.15,y0-.55+hgt/2,0,par);
+    for(const sd of [-1,1])box(len*.55,hgt*.6,.3,MAT.wall,pr.a0+len*.27,y0-.55+hgt*.3,sd*(pr.hw+.05),par);
+    box(.45,.45,2.6,MAT.wood,pr.a0+.45,y0-.03,0,par);box(1.2,.72,.8,MAT.wood2,pr.a0+1.8,y0+.1,0,par);}
+  function bridge(par,u){const MU=S.models[u.model],br=u.bridge,x0=-MU.L/2;
+    box(br.len,.15,1.3,MAT.wood,x0-br.len/2,-.08,0,par);
+    for(const sd of [-1,1]){const r=box(br.len,1,.04,MAT.rail,x0-br.len/2,.5,sd*.65,par);r.castShadow=false;}
+    if(br.steps>.25){const n=Math.ceil(br.steps/.18);for(let k=0;k<n;k++)box(.3,.14,1.2,MAT.wood,x0-br.len-.15-.3*k,-(k+1)*br.steps/n,0,par);}}
+  function buildVariant(key){cur=key;const V=S.variants[key],vi=KEYS.indexOf(key);
     for(const gp of [G_var,G_path,G_water,G_fl])while(gp.children.length){const o=gp.children.pop();o.traverse(n=>{if(n.geometry&&!Object.values(capGeoC).includes(n.geometry)&&n.geometry!==stiltGeo&&n.geometry!==flGeo)n.geometry.dispose();});}
     placeVeg(vi);unitObjs=[];const st=[];
     pos.set(pos0);
-    V.units.forEach(u=>{const M=S.models[u.model],L0=u.model==='D'?11.5:M.L,W0=(u.model==='D'?3.5:M.W)/2+.9,ca=Math.cos(u.ang),sa=Math.sin(u.ang),a0=-L0/2-1.1,a1=-L0/2+u.slab*L0+.2,top=u.floor-.55-zmin;
-      for(let i=0;i<nv;i++){const dx=pos[3*i]-u.x,dz=pos[3*i+2]-u.z,a=dx*ca+dz*sa,b=-dx*sa+dz*ca;if(a>a0&&a<a1&&Math.abs(b)<W0&&pos[3*i+1]>top)pos[3*i+1]=top;}});
+    const carve=(u,a0,a1,hw,top)=>{const ca=Math.cos(u.ang),sa=Math.sin(u.ang);top-=zmin;
+      for(let i=0;i<nv;i++){const dx=pos[3*i]-u.x,dz=pos[3*i+2]-u.z,a=dx*ca+dz*sa,b=-dx*sa+dz*ca;if(a>a0&&a<a1&&Math.abs(b)<hw&&pos[3*i+1]>top)pos[3*i+1]=top;}};
+    V.units.forEach(u=>{if(u.level==='up')return;const M=S.models[u.model],up=upOf(V,u);
+      carve(u,-M.L/2-1.1,-M.L/2+u.slab*M.L+.2,M.W/2+.9,u.floor-.55);
+      if(up)carve(u,up.preau.a0-.3,-M.L/2+.2,up.preau.hw+.2,up.preau.floor-.55);});
     g.attributes.position.needsUpdate=true;g.computeVertexNormals();
     V.units.forEach(u=>{const M=S.models[u.model],grpU=new THREE.Group();grpU.position.set(u.x,Y(u.floor),u.z);grpU.rotation.y=-u.ang;G_var.add(grpU);
-      {const L0=u.model==='D'?11.5:M.L,W0=u.model==='D'?3.5:M.W,sl=u.slab*L0,cx=-L0/2+sl/2;
+      if(u.level==='up'){capsule(grpU,M.L,M.W,M.Hh,0,0,0,0);bridge(grpU,u);}
+      else{const up=upOf(V,u),L0=M.L,W0=M.W,sl=u.slab*L0,cx=-L0/2+sl/2;
         box(sl+.6,.4,W0+1,MAT.concrete,cx-.1,-.45,0,grpU);
-        if(u.cut>.3){const hgt=u.cut+.3;box(.35,hgt,W0+1.8,MAT.wall,-L0/2-.95,-.6+hgt/2-.05,0,grpU);
-          for(const sd of [-1,1]){const w=box(sl*.7,hgt*.55,.35,MAT.wall,-L0/2-.6+sl*.35,-.6+hgt*.27,sd*(W0/2+.9),grpU);}}
-        box(1.1,.18,1.2,MAT.concrete,-L0/2-.6,-.1,0,grpU);}
-      if(u.model==='D'){capsule(grpU,11.5,3.5,3,0,0,0,0);capsule(grpU,9,3.5,3,2.5,3.05,0,Math.PI/2,true);deck(grpU,5.75,3.5);
-        const ca=Math.cos(u.ang),sa=Math.sin(u.ang);for(const [lx,lz] of [[1.4,4.1],[3.6,4.1],[1.4,-4.1],[3.6,-4.1]]){const x=u.x+lx*ca-lz*sa,z=u.z+lx*sa+lz*ca;st.push([x,gh(x,z),z,u.floor+3.0]);}}
-      else{capsule(grpU,M.L,M.W,M.Hh,0,0,0,0);deck(grpU,M.L/2,M.W);}
+        if(u.cut>.3){const hgt=u.cut+.3;if(!up)box(.35,hgt,W0+1.8,MAT.wall,-L0/2-.95,-.6+hgt/2-.05,0,grpU);
+          for(const sd of [-1,1])box(sl*.7,hgt*.55,.35,MAT.wall,-L0/2-.6+sl*.35,-.6+hgt*.27,sd*(W0/2+.9),grpU);}
+        if(up)preau(grpU,u,up);else box(1.1,.18,1.2,MAT.concrete,-L0/2-.6,-.1,0,grpU);
+        capsule(grpU,M.L,M.W,M.Hh,0,0,0,0);deck(grpU,M.L/2,M.W);if(up)roofDeck(grpU,u,up);}
       u.stilts.forEach(s=>st.push([s[0],s[1],s[2],u.floor-.15]));
       grpU.traverse(n=>{n.userData.unit=u;});unitObjs.push(grpU);});
+    // phase 1: the place of each upper capsule is reserved, shown in transparency
+    (V.reserved||[]).forEach(u=>{const M=S.models[u.model],gp=new THREE.Group();gp.position.set(u.x,Y(u.floor),u.z);gp.rotation.y=-u.ang;G_var.add(gp);
+      const cg=capsuleGeo(M.L,M.W,M.Hh);gp.add(new THREE.Mesh(cg,ghostMat),new THREE.LineSegments(new THREE.EdgesGeometry(cg,30),ghostEdge));
+      gp.traverse(n=>{n.userData.unit=u;n.userData.res=true;});unitObjs.push(gp);});
     stilts=inst(stiltGeo,MAT.steel,st.length);st.forEach((s,i)=>setI(stilts,i,s[0],Y(s[1])-.3,s[2],1,Y(s[3])-Y(s[1])+.3,1));stilts.count=st.length;G_var.add(stilts);
     // parking with cars
     const pk=V.parking,pg=new THREE.PlaneGeometry(pk.L,pk.W,Math.ceil(pk.L),Math.ceil(pk.W));pg.rotateX(-Math.PI/2);
@@ -588,6 +764,7 @@ function start(d,S,CX){
   let dynTags=[];
   function tagsVariant(){dynTags.forEach(t=>{t.e.remove();T3.splice(T3.indexOf(t),1);});dynTags=[];const V=vstate.V;
     V.units.forEach(u=>{const M=S.models[u.model];dynTags.push(tag(()=>String(u.id),'u',u.x,Y1(u.floor)+M.Hh+2.2,u.z,G_proj));});
+    (V.reserved||[]).forEach(u=>{const M=S.models[u.model];dynTags.push(tag(()=>String(u.id),'u res',u.x,Y1(u.floor)+M.Hh+2.2,u.z,G_proj));});
     const pk=V.parking;dynTags.push(tag(()=>esc(tx('t_park',{n:pk.bays.length})),'p',pk.x,Y1(pk.y)+4,pk.z,G_proj));
     const e=vstate.low;dynTags.push(tag(()=>esc(tx('t_low')),'w',e[0],Y1(gh(e[0],e[2]))+4,e[2],G_water));}
   hooks.push(()=>T3.forEach(t=>{t.e.innerHTML=t.fn();t.stale=true;}));
@@ -601,16 +778,34 @@ function start(d,S,CX){
     if(v==='all'){const dist=Math.max(150/tn,215/(tn*asp))*(asp<1?.74:.82),dir=new THREE.Vector3(-.62,.5,.6).normalize();fly(dir.multiplyScalar(dist).add(new THREE.Vector3(0,cy,0)).toArray(),[0,cy,0],instant);}
     else if(v==='top'){const dist=Math.max(112/tn,158/(tn*asp))*1.04;fly([0,cy+dist,.01],[0,cy,0],instant);}
     else if(v==='plat'){const p=A.pavilion,t=[p.x+12,Y(p.y),p.z-16];fly([t[0]-70,t[1]+38,t[2]+62],t,instant);}
-    else if(v==='deck'){const V=vstate.V,u=V.units.reduce((a,b)=>b.stilt>a.stilt&&b.model!=='D'?b:a,V.units[V.units.length-1]),M=S.models[u.model],ca=Math.cos(u.ang),sa=Math.sin(u.ang),ex=u.x+ca*(M.L/2+2.2),ez=u.z+sa*(M.L/2+2.2),ey=Y(u.floor)+1.65;
-      const vi=['10','15','18'].indexOf(cur),tr=S.trees.filter(t=>!((t[6]>>vi)&1)),tx0=u.x+ca*3,tz0=u.z+sa*3;let best=null;
+    else if(v==='deck'){const V=vstate.V,u=V.units.reduce((a,b)=>b.stilt>a.stilt?b:a,V.units[V.units.length-1]),M=S.models[u.model],ca=Math.cos(u.ang),sa=Math.sin(u.ang),ex=u.x+ca*(M.L/2+2.2),ez=u.z+sa*(M.L/2+2.2),ey=Y(u.floor)+1.65;
+      const vi=KEYS.indexOf(cur),tr=S.trees.filter(t=>!((t[6]>>vi)&1)),tx0=u.x+ca*3,tz0=u.z+sa*3;let best=null;
       for(let a=-1.5;a<=1.5;a+=.1)for(const r of [13,16,19]){const cx=tx0+Math.cos(u.ang+a)*r,cz=tz0+Math.sin(u.ang+a)*r;let blk=0;
         for(const t of tr){const px=t[0]-cx,pz=t[2]-cz,dx=tx0-cx,dz=tz0-cz,l2=dx*dx+dz*dz,q=Math.max(0,Math.min(1,(px*dx+pz*dz)/l2)),ex2=px-q*dx,ez2=pz-q*dz;if(q<.85&&ex2*ex2+ez2*ez2<(t[4]+.6)**2)blk++;}
         const sc=blk*10+Math.abs(a)+Math.abs(r-16)*.1;if(!best||sc<best[0])best=[sc,cx,cz];}
       const [,cx,cz]=best;fly([cx,Math.max(Y(gh(cx,cz))+2.2,Y(u.floor)+1.2),cz],[tx0,Y(u.floor)+1.2,tz0],instant);}
+    else if(v==='pair'){// side view across the fall line: terrace on the lower roof in front, preau under the upper rear part behind.
+      // Picks the emplacement, side, angle, distance and height with the fewest tree crowns on the sight lines (3D test).
+      const V=vstate.V,all=V.units.concat(V.reserved||[]),vi=KEYS.indexOf(cur),ML=S.models.L,MU=S.models.S;
+      const crowns=S.trees.filter(t=>!((t[6]>>vi)&1)).map(t=>{const th=t[3]*.36;return [t[0],Y(t[1])+th+(t[3]-th)*.42,t[2],(t[4]*1.12+.3)**2,(t[3]-th)*.66*K+.3];});
+      let best=null;
+      for(const lo of all.filter(o=>o.level==='low')){const up=all.find(o=>o.slot===lo.slot&&o.level==='up');if(!up)continue;
+        const ca=Math.cos(lo.ang),sa=Math.sin(lo.ang),at=(a,y)=>[lo.x+ca*a,y,lo.z+sa*a];
+        const P=[at((up.a_c+MU.L/2+ML.L/2)/2,Y(lo.floor)+ML.Hh*K+.8),at((up.preau.a0+up.preau.a1)/2,Y(up.preau.floor)+1.2),at(up.a_c,Y(up.floor)+1.5),at(ML.L/2+1.5,Y(lo.floor)+.5)];
+        const tg=[0,1,2].map(k=>P.reduce((m,p)=>m+p[k],0)/P.length);
+        const near=crowns.filter(c=>(c[0]-tg[0])**2+(c[2]-tg[2])**2<45*45);
+        for(const sd of [-1,1])for(let a=-.35;a<=.71;a+=.15)for(const r of [18,22,26,32])for(const e of [4,7,10]){
+          const nx=-sa*sd,nz=ca*sd,dx=nx*Math.cos(a)+ca*Math.sin(a),dz=nz*Math.cos(a)+sa*Math.sin(a),cx=tg[0]+dx*r,cz=tg[2]+dz*r,cy=Math.max(Y(gh(cx,cz))+2,tg[1]+e);
+          let hits=0;
+          for(const p of P){const L_=Math.hypot(p[0]-cx,p[1]-cy,p[2]-cz),n=Math.ceil(L_/1.2);
+            for(let i=0;i<n;i++){const f=i/n;if(f*L_>L_-1.5)break;const qx=cx+(p[0]-cx)*f,qy=cy+(p[1]-cy)*f,qz=cz+(p[2]-cz)*f;
+              if(near.some(c=>((qx-c[0])**2+(qz-c[2])**2)/c[3]+((qy-c[1])/c[4])**2<1)){hits++;break;}}}
+          const sc=hits*10+Math.abs(a-.2)+Math.abs(r-24)*.05+e*.12;if(!best||sc<best[0])best=[sc,[cx,cy,cz],tg];}}
+      if(best)fly(best[1],best[2],instant);}
     else if(v==='wadi'){const w=ctx.userData.low||[-300,260,-100],dx=w[0],dz=w[2],dl=Math.hypot(dx,dz)||1;fly([w[0]+dx/dl*380,Y(w[1])+150,w[2]+dz/dl*380],[w[0]*.45,Y(w[1])+25,w[2]*.45],instant);}
     else if(v==='low'){const e=vstate.low;fly([e[0]-30,Y(gh(e[0],e[2]))+16,e[2]+40],[20,cy+4,-10],instant);}}
-  ['all','top','plat','deck','low','wadi'].forEach(v=>$('w-'+v).onclick=()=>view(v));
-  function size(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  ['all','top','plat','pair','deck','low','wadi'].forEach(v=>$('w-'+v).onclick=()=>view(v));
+  function size(){const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   const ro=new ResizeObserver(size);ro.observe(fig);size();
   // ---------- controls ----------
   document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>paint(r.value));
@@ -628,7 +823,9 @@ function start(d,S,CX){
   function probe(ev){const r=renderer.domElement.getBoundingClientRect();mp.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);
     const hu=G_proj.visible?ray.intersectObjects(unitObjs,true)[0]:null,ht=ray.intersectObject(terr)[0];
     if(hu&&(!ht||hu.distance<=ht.distance+.5)){const u=hu.object.userData.unit,M=S.models[u.model];
-      $('read').innerHTML=tx('r_unit',{f:Math.round(u.slab*100),id:u.id,name:esc(TX[L]['m'+u.model]),m2:M.m2,beds:M.beds,st:nf(u.stilt,1),g:nf(u.ground)});return;}
+      if(hu.object.userData.res){$('read').innerHTML=tx('r_res',{slot:u.slot});return;}
+      if(u.on_roof){$('read').innerHTML=tx('r_up',{id:u.id,slot:u.slot,ph:TX[L].ph_n[u.phase-1],name:esc(TX[L]['m'+u.model]),m2:M.m2,beds:M.beds,br:nf(u.bridge.len,1),st:nf(u.stilt,1)});return;}
+      $('read').innerHTML=tx('r_unit',{f:Math.round(u.slab*100),id:u.id,slot:u.slot,lv:esc(tx(u.level==='up'?'lv_up':'lv_low')),ph:TX[L].ph_n[u.phase-1],name:esc(TX[L]['m'+u.model]),m2:M.m2,beds:M.beds,st:nf(u.stilt,1),g:nf(u.ground)});return;}
     if(!ht)return;const f=ht.face,lp=grp.worldToLocal(ht.point.clone()),alt=lp.y+zmin;
     const tri=new THREE.Triangle(...[f.a,f.b,f.c].map(i=>new THREE.Vector3(pos[3*i],pos[3*i+1],pos[3*i+2])));const bc=new THREE.Vector3();tri.getBarycoord(lp,bc);
     const s=sl(f.a)*bc.x+sl(f.b)*bc.y+sl(f.c)*bc.z,ip=(TI[f.a]+TI[f.b]+TI[f.c])/3>128;
@@ -637,22 +834,24 @@ function start(d,S,CX){
   renderer.domElement.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')pend=e;});
   // ---------- figures and tables ----------
   function figures(){const s=vstate.V.stats,cell=(a,b)=>`<div><div class="num">${esc(a)}</div><div class="cap">${esc(b)}</div></div>`;
-    $('figs').innerHTML=cell(tx('f_units',{n:s.n}),tx('f_units_c',{beds:s.beds,m2:nf(s.m2)}))+cell(tx('f_foot',{p:nf(s.foot_pct,1)}),tx('f_foot_c',{m:nf(s.foot)}))
+    $('figs').innerHTML=cell(tx('f_units',{n:s.n}),tx('f_units_c',{beds:s.beds,m2:nf(s.m2),s:s.sites}))+cell(tx('f_foot',{p:nf(s.foot_pct,1)}),tx('f_foot_c',{m:nf(s.foot)}))
       +cell(tx('f_path',{m:nf(s.path)}),tx('f_path_c'))+cell(tx('f_dmin',{m:nf(s.dmin)}),tx('f_dmin_c'));}
-  function tables(){const V=vstate.V,s=V.stats;
-    $('prog').innerHTML=TX[L].prog.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(String(b).replace('{bays}',s.bays).replace('{s}',nf(s.stream)).replace('{st}',nf(s.stilt_max,1)))}</li>`).join('');
+  const PR=S.pair,VS=k2=>S.variants[k2].stats;
+  function tables(){const V=vstate.V,s=V.stats,fill=t=>String(t).replace(/\{(\w+)\}/g,(m,a)=>({bays:s.bays,s:nf(s.stream),st:nf(Math.max(...KEYS.map(k2=>VS(k2).stilt_max)),1),oh:nf(PR.oh,1),rp:tx('ov',{a:nf(PR.rear_min,1),b:nf(PR.rear_max,1)}),terr:nf(PR.terrace,1),pm2:PR.preau_m2,
+      head:tx('ov',{a:nf(PR.head_min,1),b:nf(PR.head_max,1)}),br:tx('ov',{a:nf(PR.bridge_min,1),b:nf(PR.bridge_max,1)}),b1:VS(KEYS[0]).beds,b2:VS(KEYS[KEYS.length-1]).beds,rise:nf(PR.rise,2)})[a]??m);
+    $('prog').innerHTML=TX[L].prog.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(fill(b))}</li>`).join('');
     const uc=TX[L].u_cols;
-    $('units').innerHTML=`<thead><tr><th>${esc(uc[0])}</th><th>${esc(uc[1])}</th><th class="n">${esc(uc[2])}</th><th class="n">${esc(uc[3])}</th><th class="n">${esc(uc[4])}</th><th class="n">${esc(uc[5])}</th><th class="n">${esc(uc[6])}</th></tr></thead><tbody>`+
-      V.units.map(u=>{const M=S.models[u.model];return `<tr><td>${u.id}</td><td>${esc(TX[L]['m'+u.model])}</td><td class="n">${M.m2} ${L==='he'?'מ"ר':'m²'}</td><td class="n">${M.beds}</td><td class="n">${pc(Math.round(u.slab*100))}</td><td class="n">${nf(u.stilt,1)} ${L==='he'?'מ\'':'m'}</td><td class="n">${nf(u.ground)} ${L==='he'?'מ\'':'m'}</td></tr>`;}).join('')+'</tbody>';
-    const ks=['10','15','18'];
-    $('cmp').innerHTML=`<thead><tr><th></th>${ks.map(k2=>`<th class="n${k2===cur?' on':''}">${k2}</th>`).join('')}</tr></thead><tbody>`+
+    $('units').innerHTML=`<thead><tr><th>${esc(uc[0])}</th><th>${esc(uc[1])}</th><th>${esc(uc[2])}</th><th class="n">${esc(uc[3])}</th><th class="n">${esc(uc[4])}</th><th class="n">${esc(uc[5])}</th><th class="n">${esc(uc[6])}</th><th class="n">${esc(uc[7])}</th></tr></thead><tbody>`+
+      V.units.map(u=>{const M=S.models[u.model];return `<tr><td>${u.id}</td><td>${u.slot} · ${esc(tx(u.level==='up'?'lv_up':'lv_low'))}</td><td>${esc(TX[L]['m'+u.model])}</td><td class="n">${M.m2} ${L==='he'?'מ"ר':'m²'}</td><td class="n">${M.beds}</td><td class="n">${u.on_roof?esc(tx('on_roof')):pc(Math.round(u.slab*100))}</td><td class="n">${nf(u.stilt,1)} ${L==='he'?'מ\'':'m'}</td><td class="n">${nf(u.ground)} ${L==='he'?'מ\'':'m'}</td></tr>`;}).join('')+'</tbody>';
+    const ks=KEYS;
+    $('cmp').innerHTML=`<thead><tr><th></th>${ks.map((k2,i)=>`<th class="n${k2===cur?' on':''}">${esc(TX[L].ph_s[i])}</th>`).join('')}</tr></thead><tbody>`+
       TX[L].cmp_rows.map(([f,lab])=>`<tr><td>${esc(lab)}</td>${ks.map(k2=>{const v=S.variants[k2].stats[f];return `<td class="n">${esc(nf(v,f.endsWith('pct')?1:0))}</td>`;}).join('')}</tr>`).join('')+'</tbody>';
     const tot=st.classes.reduce((a,b)=>a+b,0),mx=Math.max(...st.classes);
     $('bars').innerHTML=TX[L].sl.map((nm,i)=>`<div class="bar"><span>${esc(nm)}</span><div class="t"><span style="width:${st.classes[i]/mx*100}%;background:${SLC[i]}"></span></div><span class="v">${nf(st.classes[i])} ${L==='he'?'מ"ר':'m²'} · ${pc(nf(st.classes[i]/tot*100))}</span></div>`).join('');
     const zc=TX[L].z_cols,m2=L==='he'?'מ"ר':'m²',mm=L==='he'?'מ\'':'m';
     $('zones').innerHTML=`<thead><tr><th>${esc(zc[0])}</th><th class="n">${esc(zc[1])}</th><th class="n">${esc(zc[2])}</th><th class="n">${esc(zc[3])}</th></tr></thead><tbody>`+
       [['#767f4e',tx('z_open'),3975,12,'297–314'],['#604a3a',tx('z_wood'),27822,25,'271–314'],['#beb094',tx('z_road'),1711,28,'270–295']].map(r=>`<tr><td><span class="sw" style="background:${r[0]}"></span>${esc(r[1])}</td><td class="n">${nf(r[2])} ${m2}</td><td class="n">${pc(r[3])}</td><td class="n">${r[4]} ${mm}</td></tr>`).join('')+'</tbody>';
-    $('meth').innerHTML=TX[L].meth.map(x=>`<li>${x}</li>`).join('');}
+    $('meth').innerHTML=TX[L].meth.map(x=>`<li>${fill(x)}</li>`).join('');}
   hooks.push(()=>{figures();tables();legend();});
   // ---------- loop ----------
   const needle=$('needle'),nlab=$('nlab'),va=new THREE.Vector3(),vb=new THREE.Vector3();
@@ -675,7 +874,7 @@ function start(d,S,CX){
       if(placed.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])){t.e.style.display='none';continue;}
       placed.push(r);t.e.style.left=sx+'px';t.e.style.top=sy+'px';}
     requestAnimationFrame(frame);}
-  paint('occ');buildVariant('10');view('all',true);requestAnimationFrame(frame);
+  paint('occ');buildVariant(cur);view('all',true);requestAnimationFrame(frame);
   window.__T={setK:v=>{const el=$('exag');el.value=v;el.oninput({target:el});},view:v=>view(v,true),variant:k2=>{$('v'+k2).checked=true;buildVariant(k2);},paint,cam:(p,t)=>{anim=null;cam.position.set(...p);ctl.target.set(...t);ctl.update();},ready:true};
 }
 const acc={};
