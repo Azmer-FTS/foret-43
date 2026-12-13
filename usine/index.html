@@ -42,6 +42,13 @@
   .pane.on { display: block; }
   #view { display: block; width: 100%; border: 0; background: #e9eae3; min-height: 80vh; }
   #view.full { height: calc(100vh - var(--bar)); min-height: 420px; }
+  #vids.on { display: grid; gap: 22px; padding: 18px; max-width: 1200px; margin: 0 auto; }
+  .vid h3 { margin: 0 0 8px; font-size: 17px; color: var(--g2); }
+  .vid p { margin: 6px 0 0; color: var(--mute); font-size: 14px; }
+  .vbox { position: relative; aspect-ratio: 16 / 9; background: #1f2219; border-radius: 10px; overflow: hidden; }
+  .vbox img, .vbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .vbox button.play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--g2); font-size: 30px; border: 0; }
+  .vbox .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
 
   /* ---------- drawing sheets viewer ---------- */
   #sheets.on { display: grid; grid-template-columns: 1fr 230px; height: calc(100vh - var(--bar)); min-height: 480px; }
@@ -80,7 +87,6 @@
   <button class="ghost" id="lang" type="button">Français</button>
   <button class="ghost" id="out" type="button" hidden data-t="lockbtn">לנעול</button>
 </header>
-<div class="revnote" role="alert" data-t="revnote" style="background:#fff3cd;color:#5c4400;border-bottom:2px solid #e0b400;padding:14px 20px;font-size:17px;font-weight:600;line-height:1.5"></div>
 
 <form id="lock" autocomplete="off">
   <h2 data-t="title">מסמכים פנימיים</h2>
@@ -98,6 +104,7 @@
     <span class="upd" id="upd"></span>
   </div>
   <section class="pane" id="framepane"><iframe id="view" title="document" allow="fullscreen" allowfullscreen></iframe></section>
+  <section class="pane" id="vids" aria-label="videos"></section>
   <section class="pane" id="sheets" aria-label="sheets">
     <div class="stagewrap">
       <div class="stage" id="stage"><img id="simg" alt=""><div class="loading" id="sload"></div><div class="hint" id="hint"></div></div>
@@ -134,6 +141,8 @@ const AREA = document.documentElement.dataset.area || 'membres';
 Object.assign(T.he, { factory: 'אזור המפעל ↗', zoomlab: 'גודל:' });
 Object.assign(T.fr, { factory: 'Espace usine ↗', zoomlab: 'Taille :' });
 T.he.tabs.renders = 'הדמיות'; T.fr.tabs.renders = 'Rendus';
+T.he.tabs.videos = 'סרטונים'; T.fr.tabs.videos = 'Vidéos';
+Object.assign(T.he, { vload: 'טוען…' }); Object.assign(T.fr, { vload: 'Chargement…' });
 if (AREA === 'usine') {
   Object.assign(T.he, { head: 'יחידות אירוח טרומיות · תיק למפעל', title: 'תיק למפעל', intro: 'האזור הזה מיועד למפעל. הכניסו את הקוד שקיבלתם.' });
   Object.assign(T.fr, { head: 'Unités préfabriquées · Dossier usine', title: 'Dossier usine', intro: 'Cet espace est réservé à l’usine. Entrez le code que vous avez reçu.' });
@@ -187,7 +196,7 @@ function renderTabs() {
   DATA.docs.forEach(d => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab');
-    b.textContent = T[L].tabs[d.id] || d.id;
+    b.textContent = T[L].tabs[d.id] || (d.label && (d.label[L] || d.label.he)) || d.id;
     b.setAttribute('aria-selected', String(CUR === d.id));
     b.onclick = () => show(d.id);
     box.appendChild(b);
@@ -249,6 +258,8 @@ function show(id) {
   history.replaceState(null, '', '#' + d.id);
   $('framepane').classList.toggle('on', d.kind === 'html');
   $('sheets').classList.toggle('on', d.kind === 'sheets');
+  $('vids').classList.toggle('on', d.kind === 'videos');
+  document.querySelectorAll('#vids video').forEach(v => v.pause());
   // full-height panes: measure the sticky bar, then scroll the header away so the pane fills the screen
   document.documentElement.style.setProperty('--bar', document.querySelector('.bar').offsetHeight + 'px');
   if (d.kind === 'sheets' || d.full) requestAnimationFrame(() => window.scrollTo({ top: document.querySelector('header').offsetHeight, behavior: 'instant' }));
@@ -271,9 +282,32 @@ function show(id) {
       } catch (e) {}
     };
     if (f.dataset.doc !== d.id) { f.srcdoc = d.html; f.dataset.doc = d.id; } else applyDocZoom();
+  } else if (d.kind === 'videos') {
+    buildVideos(d);
   } else if (d.kind === 'sheets') {
     buildRail(d); requestAnimationFrame(() => goSheet(SIX[d.id] || 0));
   }
+}
+
+/* ---------- videos: decrypted on demand, played in place ---------- */
+function buildVideos(d) {
+  const box = $('vids'); box.innerHTML = '';
+  d.videos.forEach(v => {
+    const el = document.createElement('article'); el.className = 'vid';
+    el.innerHTML = `<h3></h3><div class="vbox"><img alt=""><button type="button" class="play" aria-label="play">▶</button></div><p></p>`;
+    el.querySelector('h3').textContent = v.title[L] || v.title.he;
+    el.querySelector('p').textContent = (v.note && (v.note[L] || v.note.he)) || '';
+    el.querySelector('img').src = 'data:image/jpeg;base64,' + v.poster;
+    const vb = el.querySelector('.vbox');
+    el.querySelector('.play').onclick = async () => {
+      vb.innerHTML = `<div class="loading"></div>`; vb.firstChild.textContent = T[L].vload;
+      const url = await blobUrl(v.src, 'video/mp4');
+      const vid = document.createElement('video');
+      vid.controls = true; vid.playsInline = true; vid.src = url;
+      vb.innerHTML = ''; vb.appendChild(vid); vid.play().catch(() => {});
+    };
+    box.appendChild(el);
+  });
 }
 
 /* ---------- drawing sheets: pan / zoom viewer ---------- */
